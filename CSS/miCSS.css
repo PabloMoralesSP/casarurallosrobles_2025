@@ -62,19 +62,19 @@
 
         }
 		.section2-padding-right {
-			flex:1;
-            margin-bottom: 10px;
-			min-width: 550px; /* Asegura que las secciones no se vuelvan demasiado estrechas */
-			padding: 10px 20px; /* Añadir relleno */
+			flex: 1;
+			min-width: 0;
+			margin-bottom: 10px;
+			padding: 10px 20px;
 			padding-right: 80px;
-        }
+		}
 		.section2-padding-left {
-			flex:1;
-            margin-bottom: 10px;
-			min-width: 550px; /* Asegura que las secciones no se vuelvan demasiado estrechas */
-			padding: 10px 20px; /* Añadir relleno */
+			flex: 1;
+			min-width: 0;
+			margin-bottom: 10px;
+			padding: 10px 20px;
 			padding-left: 80px;
-        }
+		}
 		
 		.casita {
 		  width: 150px;
@@ -393,9 +393,10 @@
 		.header-container {
 		  top: 0;
 		  left: 0;
-		  width: 100%;  /* Span the entire width */
-		  height: 80px;  /* Adjust height as needed */
-		  background-color: #fff;  /* Set the background color */
+		  width: 100%;
+		  height: 80px;
+		  box-sizing: border-box;
+		  background-color: #fff;
 		  display: flex;
 		  justify-content: space-between;
 		  align-items: center;
@@ -963,8 +964,8 @@
 
 		.containercarousel {
 		  width: 513px;
+		  max-width: 100%;
 		  height: 400px;
-		  max-width: 1700px;
 		  margin: 5% auto;
 		  padding: 20px;
 		  background-color: #fff;
@@ -974,11 +975,8 @@
 		  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
 		}
 		.carousel img {
-			
-			height: 50%;
-			width: 50%; /* Ocupar el 70% de la anchura de la pantalla */
-
-
+			width: 100%;
+			height: auto;
 		}
 		.lista-doble {
 			display: flex;
@@ -1048,3 +1046,14 @@
 			margin-left: 20px;
 		}
 	}
+
+/* Adaptación de listas para móviles */
+@media (max-width: 600px) {
+    .lista-doble {
+        flex-direction: column;
+    }
+
+    .lista-doble ul {
+        width: 100%;
+    }
+}

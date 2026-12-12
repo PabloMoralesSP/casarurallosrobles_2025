@@ -1,187 +1,164 @@
+// JavaScript común de las páginas de Casa Rural Los Robles
 
-//CODIGO JAVA SCRIPT ANIMACIÓN CAIDA DE HOJAS AL PULSAR UN BOTON DEL MENU
-
-document.addEventListener('DOMContentLoaded', () => {
-    const menuButtons = document.querySelectorAll('.navigation-wrapper nav ul li a');
-
-    menuButtons.forEach(button => {
-        button.addEventListener('click', (event) => {
-            event.preventDefault();
-            const buttonPosition = {
-                left: button.getBoundingClientRect().left,
-                bottom: button.getBoundingClientRect().bottom
-            };
-            sessionStorage.setItem('leafButtonPosition', JSON.stringify(buttonPosition));
-            window.location.href = button.href;
-        });
-    });
-
-    const buttonPosition = JSON.parse(sessionStorage.getItem('leafButtonPosition'));
-
-    if (buttonPosition) {
-        const leaf = document.createElement('div');
-        leaf.classList.add('leaf');
-        leaf.style.left = `${buttonPosition.left}px`;
-        leaf.style.top = `${buttonPosition.bottom}px`;
-        leaf.style.animationDuration = `${Math.random() * 3 + 3}s`;
-
-        document.body.appendChild(leaf);
-
-        requestAnimationFrame(() => {
-            leaf.style.display = 'block';
-        });
-
-        leaf.addEventListener('animationend', () => {
-            leaf.remove();
-            sessionStorage.removeItem('leafButtonPosition');
-        });
-    }
-	
-	
-	// CODIGO JAVA SCRIPT PARA EL CARRUSEL DE IMAGENES (TIENE QUE IR DENTRO DE ESTE DOMContentLoaded
-    $('.carousel').slick({
-        dots: true,
-        arrows: false,
-        autoplay: true,
-        autoplaySpeed: 6000 // Cambia aquí: 6000 milisegundos = 6 segundos
-    });
-});
-
-
-
-//CODIGO JAVA SCRIPT CONSULTA DISPONIBILIDAD PAGINA INICIO
-
+// Consulta de disponibilidad desde la página de inicio.
 function redirectToContact() {
-  var email = document.getElementById('emailInput').value;
-  var arrival = document.getElementById('arrivalInput').value;
-  var departure = document.getElementById('departureInput').value;
+    const emailInput = document.getElementById('emailInput');
+    const arrivalInput = document.getElementById('arrivalInput');
+    const departureInput = document.getElementById('departureInput');
 
-  // Redirigir a la página de contacto con los parámetros en la URL
-  window.location.href = '../contacto.html?email=' + encodeURIComponent(email) +
-    '&arrival=' + encodeURIComponent(arrival) +
-    '&departure=' + encodeURIComponent(departure);
+    if (!emailInput || !arrivalInput || !departureInput) return;
+
+    window.location.href = 'contacto.html?email=' + encodeURIComponent(emailInput.value) +
+        '&arrival=' + encodeURIComponent(arrivalInput.value) +
+        '&departure=' + encodeURIComponent(departureInput.value);
 }
 
-
-// CODIGO JAVA SCRIPT PAGINA DE CONTACTO
-
-window.onload = function() {
-  var urlParams = new URLSearchParams(window.location.search);
-  document.getElementById('email').value = urlParams.get('email');
-  document.getElementById('arrival').value = urlParams.get('arrival');
-  document.getElementById('departure').value = urlParams.get('departure');
-};
-
-
-// CODIGO JAVA SCRIPT QUE HACE APARECER UNA FLECHA CUADNO SE INCIA SCROLL DOWN
-
-
-document.addEventListener("DOMContentLoaded", function() {
-  window.onscroll = function() {
-    var button = document.getElementById("scrollTopBtn");
-    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-      button.style.display = "block";
-    } else {
-      button.style.display = "none";
-    }
-  };
-
-  document.getElementById("scrollTopBtn").addEventListener("click", function(event) {
-    event.preventDefault();
-    document.body.scrollTop = 0;
-    document.documentElement.scrollTop = 0;
-  });
-});
-
-
-
-// CODIGO JAVA SCRIPT PARA TENER UN FONDO DE IMAGENES INTERCAMBIABLES EN UN ELEMENTO DIV
-
 document.addEventListener('DOMContentLoaded', function () {
-    const bgDiv = document.getElementById('dynamicBgDiv');
-    const images = [
-        'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210905_124604.jpg")',
-        'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210905_131211.jpg")',
-        'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210904_124606.jpg")',
-        'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/IMG-20200619-WA0026.jpg")'
-    ];
+    // Animación de la hoja al navegar desde el menú principal.
+    const menuLinks = document.querySelectorAll('.navigation-wrapper nav ul li a');
 
-    // Selecciona una imagen aleatoria como primera imagen
-    let currentIndex = Math.floor(Math.random() * images.length);
-    const initialBackgroundImage = `linear-gradient(0deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), ${images[currentIndex]}`;
-    bgDiv.style.backgroundImage = initialBackgroundImage;
+    menuLinks.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+            const position = {
+                left: link.getBoundingClientRect().left,
+                bottom: link.getBoundingClientRect().bottom
+            };
+            sessionStorage.setItem('leafButtonPosition', JSON.stringify(position));
+            window.location.href = link.href;
+        });
+    });
 
-    function changeBackground() {
-        currentIndex = (currentIndex + 1) % images.length;
-        const backgroundImage = `linear-gradient(0deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), ${images[currentIndex]}`;
-        bgDiv.style.backgroundImage = backgroundImage;
+    const savedPosition = sessionStorage.getItem('leafButtonPosition');
+    if (savedPosition) {
+        try {
+            const buttonPosition = JSON.parse(savedPosition);
+            const leaf = document.createElement('div');
+            leaf.classList.add('leaf');
+            leaf.style.left = buttonPosition.left + 'px';
+            leaf.style.top = buttonPosition.bottom + 'px';
+            leaf.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(leaf);
+
+            requestAnimationFrame(function () {
+                leaf.style.display = 'block';
+            });
+
+            leaf.addEventListener('animationend', function () {
+                leaf.remove();
+                sessionStorage.removeItem('leafButtonPosition');
+            });
+        } catch (error) {
+            sessionStorage.removeItem('leafButtonPosition');
+        }
     }
 
-    // Cambia el fondo cada 5 segundos
-    setInterval(changeBackground, 5000);
-});
+    // Carrusel: solo se inicializa si jQuery y Slick están disponibles.
+    if (window.jQuery && window.jQuery.fn && window.jQuery.fn.slick) {
+        window.jQuery('.carousel').not('.slick-initialized').slick({
+            dots: true,
+            arrows: false,
+            autoplay: true,
+            autoplaySpeed: 6000
+        });
+    }
 
+    // Recuperar los datos enviados desde la consulta de disponibilidad.
+    const urlParams = new URLSearchParams(window.location.search);
+    const emailField = document.getElementById('email');
+    const arrivalField = document.getElementById('arrival');
+    const departureField = document.getElementById('departure');
 
-// CODIGO PARA ESCONDER/APARECER EL MENU REDUCIDO AL ENCOGER PANTALLA DEL NAVEGADOR
+    if (emailField && urlParams.has('email')) emailField.value = urlParams.get('email');
+    if (arrivalField && urlParams.has('arrival')) arrivalField.value = urlParams.get('arrival');
+    if (departureField && urlParams.has('departure')) departureField.value = urlParams.get('departure');
 
-document.addEventListener('DOMContentLoaded', function() {
+    // Botón para volver al inicio de la página.
+    const scrollTopButton = document.getElementById('scrollTopBtn');
+    if (scrollTopButton) {
+        function updateScrollButton() {
+            scrollTopButton.style.display = window.scrollY > 20 ? 'block' : 'none';
+        }
+
+        window.addEventListener('scroll', updateScrollButton);
+        scrollTopButton.addEventListener('click', function (event) {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        updateScrollButton();
+    }
+
+    // Fondo de imágenes intercambiables.
+    const bgDiv = document.getElementById('dynamicBgDiv');
+    if (bgDiv) {
+        const images = [
+            'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210905_124604.jpg")',
+            'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210905_131211.jpg")',
+            'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210904_124606.jpg")',
+            'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/IMG-20200619-WA0026.jpg")'
+        ];
+
+        let currentIndex = Math.floor(Math.random() * images.length);
+
+        function changeBackground() {
+            currentIndex = (currentIndex + 1) % images.length;
+            bgDiv.style.backgroundImage =
+                'linear-gradient(0deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), ' +
+                images[currentIndex];
+        }
+
+        changeBackground();
+        window.setInterval(changeBackground, 5000);
+    }
+
+    // Menú para pantallas pequeñas.
     const menuButton = document.getElementById('menuButton');
     const closeButton = document.getElementById('closeButton');
     const mobileNav = document.getElementById('mobileNav');
 
-    menuButton.addEventListener('click', function() {
-        mobileNav.classList.add('show');
-    });
+    if (menuButton && mobileNav) {
+        menuButton.addEventListener('click', function () {
+            mobileNav.classList.add('show');
+        });
+    }
 
-    closeButton.addEventListener('click', function() {
-        mobileNav.classList.remove('show');
-    });
-});
+    if (closeButton && mobileNav) {
+        closeButton.addEventListener('click', function () {
+            mobileNav.classList.remove('show');
+        });
+    }
 
+    // Envío del formulario mediante Formspree.
+    const form = document.getElementById('my-form');
+    if (form) {
+        form.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const status = document.getElementById('my-form-status');
+            const formData = new FormData(form);
 
-// ENVIO DEL FORMULARIO DE CONTACTO POR MEDIO DEL SERVICIO Formspree.
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
 
-document.addEventListener('DOMContentLoaded', function() {
-  var form = document.getElementById("my-form");
-  
-  async function handleSubmit(event) {
-    event.preventDefault();
-    var status = document.getElementById("my-form-status");
-    var data = new FormData(event.target);
-    fetch(event.target.action, {
-      method: form.method,
-      body: data,
-      headers: {
-          'Accept': 'application/json'
-      }
-    }).then(response => {
-      if (response.ok) {
-        status.innerHTML = "Gracias. Su formulario ha sido enviado!";
-        form.reset()
-      } else {
-        response.json().then(data => {
-          if (Object.hasOwn(data, 'errors')) {
-            status.innerHTML = data["errors"].map(error => error["message"]).join(", ")
-          } else {
-            status.innerHTML = "Oops! Ha habido un problema enviando su formulario";
-          }
-        })
-      }
-    }).catch(error => {
-      status.innerHTML = "Oops! Ha habido un problema enviando su formulario";
-    });
-  }
-  form.addEventListener("submit", handleSubmit);
-});
-
-
-
-//CODIGO JAVA SCRIPT PARA CAROUSEL DE LA PAGINA DE INICIO
-$(document).ready(function(){
-    $('.carousel').slick({
-        dots: true,
-        arrows: false,
-        autoplay: true,
-        autoplaySpeed: 3000
-    });
+                if (response.ok) {
+                    if (status) status.textContent = 'Gracias. Su formulario ha sido enviado!';
+                    form.reset();
+                } else {
+                    const responseData = await response.json();
+                    if (status) {
+                        status.textContent = responseData.errors
+                            ? responseData.errors.map(function (error) {
+                                return error.message;
+                            }).join(', ')
+                            : 'Oops! Ha habido un problema enviando su formulario';
+                    }
+                }
+            } catch (error) {
+                if (status) status.textContent = 'Oops! Ha habido un problema enviando su formulario';
+            }
+        });
+    }
 });

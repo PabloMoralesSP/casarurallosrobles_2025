@@ -1028,24 +1028,22 @@
 				padding-left: 35px; /* Añadir relleno */
 			} 
 		}
-		@media (max-width: 700px) { /* Ajusta el ancho según necesites */
-		.section2-padding-right {
-			padding: 10px 10px; /* Añadir relleno */
-			padding-left: 35px; /* Añadir relleno */
+		@media (max-width: 700px) {
+			.section2-padding-right,
+			.section2-padding-left {
+				flex: 0 0 100%;
+				min-width: 0;
+				width: 100%;
+				box-sizing: border-box;
+				padding: 10px;
+			}
 
-        }
-		
-		.section2-padding-left {
-			
-			padding: 10px 10px; /* Añadir relleno */
-			padding-left: 35px; /* Añadir relleno */
-        } 
-		.boton-centrado {
-			text-align: left; /* Centra el contenido horizontalmente */
-			margin-top: 20px; /* Añade un margen para separar el botón de la lista */
-			margin-left: 20px;
+			.boton-centrado {
+				text-align: left; /* Centra el contenido horizontalmente */
+				margin-top: 20px; /* Añade un margen para separar el botón de la lista */
+				margin-left: 20px;
+			}
 		}
-	}
 
 /* Adaptación de listas para móviles */
 @media (max-width: 600px) {

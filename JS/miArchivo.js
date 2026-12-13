@@ -92,9 +92,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const bgDiv = document.getElementById('dynamicBgDiv');
     if (bgDiv) {
         const images = [
-            'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210905_124604.jpg")',
+            'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210905_124604.webp")',
             'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210905_131211.jpg")',
-            'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210904_124606.jpg")',
+            'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210904_124606.webp")',
             'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/IMG-20200619-WA0026.jpg")'
         ];
 

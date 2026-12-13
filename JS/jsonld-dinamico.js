@@ -6,7 +6,7 @@
         "name": "Casa Rural Los Robles",
         "url": window.location.href, // URL de la página actual
         "image": [
-		  "https://casarurallosrobles.com/ImagenesGaleria/Casa/casa_fachada.jpg",
+		  "https://casarurallosrobles.com/ImagenesGaleria/Casa_Fachada.jpg",
 		  "https://casarurallosrobles.com/ImagenesGaleria/Casa/chimenea.jpg",
 		  "https://casarurallosrobles.com/ImagenesGaleria/Casa/habitacion_principal.jpg"
 		],

@@ -1038,6 +1038,10 @@
 				padding: 10px;
 			}
 
+			.containercarousel {
+				height: auto;
+			}
+
 			.boton-centrado {
 				text-align: left; /* Centra el contenido horizontalmente */
 				margin-top: 20px; /* Añade un margen para separar el botón de la lista */

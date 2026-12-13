@@ -1,0 +1,87 @@
+name: Optimizar fotografias WebP
+
+on:
+  push:
+    branches:
+      - restauracion-web
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar la rama de trabajo
+        uses: actions/checkout@v4
+        with:
+          ref: restauracion-web
+          fetch-depth: 1
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Pillow
+        run: python -m pip install --upgrade Pillow
+
+      - name: Generar versiones WebP de fotografias pesadas
+        shell: bash
+        run: |
+          python <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          import subprocess
+
+          limit = 500 * 1024
+          allowed = {".jpg", ".jpeg", ".png"}
+          files = subprocess.check_output(
+              ["git", "ls-files", "-z"]
+          ).decode("utf-8").split("\\0")
+
+          converted = []
+          skipped = []
+
+          for name in filter(None, files):
+              source = Path(name)
+              if source.suffix.lower() not in allowed:
+                  continue
+              if not source.is_file() or source.stat().st_size <= limit:
+                  continue
+
+              target = source.with_suffix(".webp")
+              if target.exists():
+                  skipped.append(name)
+                  continue
+
+              try:
+                  with Image.open(source) as original:
+                      image = ImageOps.exif_transpose(original)
+                      if image.mode not in ("RGB", "RGBA"):
+                          image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
+                      image.save(target, "WEBP", quality=82, method=6)
+                  converted.append((name, target.as_posix(), source.stat().st_size, target.stat().st_size))
+              except Exception as error:
+                  print(f"AVISO: no se pudo convertir {name}: {error}")
+
+          print(f"Convertidas: {len(converted)}")
+          for source, target, before, after in converted:
+              saving = (1 - after / before) * 100
+              print(f"{source} -> {target}: {before} -> {after} bytes ({saving:.1f}% menos)")
+          print(f"Omitidas porque ya existia WebP: {len(skipped)}")
+          PY
+
+      - name: Guardar WebP en restauracion-web
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.webp'
+          if git diff --cached --quiet; then
+            echo "No hay nuevas imagenes WebP que guardar."
+          else
+            git commit -m "Optimize heavy photos as WebP"
+            git push origin HEAD:restauracion-web
+          fi

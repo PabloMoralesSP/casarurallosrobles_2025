@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - restauracion-web
+    paths:
+      - "ImagenesGaleria/**"
+      - "Logo_redondo_Los_Robles.png"
+      - ".github/workflows/optimize-images.yml"
   workflow_dispatch:
 
 permissions:

@@ -39,7 +39,7 @@ jobs:
           allowed = {".jpg", ".jpeg", ".png"}
           files = subprocess.check_output(
               ["git", "ls-files", "-z"]
-          ).decode("utf-8").split("\\0")
+          ).decode("utf-8").split("\0")
 
           converted = []
           skipped = []

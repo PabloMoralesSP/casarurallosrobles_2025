@@ -93,7 +93,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (bgDiv) {
         // La raíz se calcula desde la ubicación de este archivo JS.
         // Así funciona tanto en GitHub Pages como en el dominio definitivo.
-        const siteRootUrl = new URL('../', document.currentScript.src);
+        const scriptElement = document.querySelector('script[src*="miArchivo.js"]');
+        const siteRootUrl = new URL('../', scriptElement.src);
 
         const images = [
             new URL('ImagenesGaleria/Entorno/OcejondesdeCerroMonte.webp', siteRootUrl).href,

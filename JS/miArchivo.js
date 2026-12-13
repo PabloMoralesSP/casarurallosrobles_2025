@@ -91,11 +91,15 @@ document.addEventListener('DOMContentLoaded', function () {
     // Fondo de imágenes intercambiables.
     const bgDiv = document.getElementById('dynamicBgDiv');
     if (bgDiv) {
+        // La raíz se calcula desde la ubicación de este archivo JS.
+        // Así funciona tanto en GitHub Pages como en el dominio definitivo.
+        const siteRootUrl = new URL('../', document.currentScript.src);
+
         const images = [
-            'url("http://casarurallosrobles.com/ImagenesGaleria/Entorno/OcejondesdeCerroMonte.webp")',
-            'url("http://casarurallosrobles.com/ImagenesGaleria/Entorno/CerroMonte.jpg")',
-            'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/20210904_124606.webp")',
-            'url("http://casarurallosrobles.com/ImagenesGaleria/FondosTitulos/IMG-20200619-WA0026.jpg")'
+            new URL('ImagenesGaleria/Entorno/OcejondesdeCerroMonte.webp', siteRootUrl).href,
+            new URL('ImagenesGaleria/Entorno/CerroMonte.jpg', siteRootUrl).href,
+            new URL('ImagenesGaleria/FondosTitulos/20210904_124606.webp', siteRootUrl).href,
+            new URL('ImagenesGaleria/FondosTitulos/IMG-20200619-WA0026.jpg', siteRootUrl).href
         ];
 
         let currentIndex = Math.floor(Math.random() * images.length);
@@ -104,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
             currentIndex = (currentIndex + 1) % images.length;
             bgDiv.style.backgroundImage =
                 'linear-gradient(0deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), ' +
-                images[currentIndex];
+                'url("' + images[currentIndex] + '")';
         }
 
         changeBackground();

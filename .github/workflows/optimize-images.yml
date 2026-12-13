@@ -52,18 +52,25 @@ jobs:
                   continue
 
               target = source.with_suffix(".webp")
-              if target.exists():
-                  skipped.append(name)
-                  continue
+              temporary = target.with_name(target.stem + ".tmp.webp")
 
               try:
                   with Image.open(source) as original:
                       image = ImageOps.exif_transpose(original)
                       if image.mode not in ("RGB", "RGBA"):
                           image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
-                      image.save(target, "WEBP", quality=82, method=6)
-                  converted.append((name, target.as_posix(), source.stat().st_size, target.stat().st_size))
+                      image.save(temporary, "WEBP", quality=82, method=6)
+
+                  if temporary.stat().st_size < source.stat().st_size:
+                      temporary.replace(target)
+                      converted.append((name, target.as_posix(), source.stat().st_size, target.stat().st_size))
+                  else:
+                      temporary.unlink(missing_ok=True)
+                      target.unlink(missing_ok=True)
+                      skipped.append(name)
+                      print(f"Sin mejora de peso; se conserva el original: {name}")
               except Exception as error:
+                  temporary.unlink(missing_ok=True)
                   print(f"AVISO: no se pudo convertir {name}: {error}")
 
           print(f"Convertidas: {len(converted)}")
@@ -78,7 +85,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- '*.webp'
+          git add -A
           if git diff --cached --quiet; then
             echo "No hay nuevas imagenes WebP que guardar."
           else

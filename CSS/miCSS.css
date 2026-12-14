@@ -1263,7 +1263,7 @@
 /* Menú móvil · acabado rural contemporáneo (solo portada) */
 @media (max-width: 1250px) {
     .home-page .menu-button {
-        font-size: 28px;
+        font-size: 26px;
         line-height: 1.2;
         padding: 8px 10px;
         border-radius: 4px;

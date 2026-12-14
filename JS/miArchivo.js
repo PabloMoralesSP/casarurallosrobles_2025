@@ -19,37 +19,64 @@ document.addEventListener('DOMContentLoaded', function () {
 
     menuLinks.forEach(function (link) {
         link.addEventListener('click', function (event) {
+            // Respetar Ctrl/Cmd/Mayús y los clics que abren otra pestaña.
+            if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
             event.preventDefault();
-            const position = {
-                left: link.getBoundingClientRect().left,
-                bottom: link.getBoundingClientRect().bottom
-            };
-            sessionStorage.setItem('leafButtonPosition', JSON.stringify(position));
+
+            try {
+                const position = {
+                    left: link.getBoundingClientRect().left,
+                    bottom: link.getBoundingClientRect().bottom
+                };
+                sessionStorage.setItem('leafButtonPosition', JSON.stringify(position));
+            } catch (error) {
+                // Si el almacenamiento está bloqueado, la navegación debe continuar.
+            }
+
             window.location.href = link.href;
         });
     });
 
-    const savedPosition = sessionStorage.getItem('leafButtonPosition');
+    // Recuperar la posición de la hoja sin depender de que sessionStorage esté disponible.
+    let savedPosition = null;
+    try {
+        savedPosition = sessionStorage.getItem('leafButtonPosition');
+    } catch (error) {
+        // La animación es opcional; no debe afectar al resto de la página.
+    }
+
     if (savedPosition) {
         try {
             const buttonPosition = JSON.parse(savedPosition);
-            const leaf = document.createElement('div');
-            leaf.classList.add('leaf');
-            leaf.style.left = buttonPosition.left + 'px';
-            leaf.style.top = buttonPosition.bottom + 'px';
-            leaf.style.animationDuration = (Math.random() * 3 + 3) + 's';
-            document.body.appendChild(leaf);
 
-            requestAnimationFrame(function () {
-                leaf.style.display = 'block';
-            });
+            if (Number.isFinite(buttonPosition.left) && Number.isFinite(buttonPosition.bottom)) {
+                const leaf = document.createElement('div');
+                leaf.classList.add('leaf');
+                leaf.style.left = buttonPosition.left + 'px';
+                leaf.style.top = buttonPosition.bottom + 'px';
+                leaf.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                document.body.appendChild(leaf);
 
-            leaf.addEventListener('animationend', function () {
-                leaf.remove();
-                sessionStorage.removeItem('leafButtonPosition');
-            });
+                requestAnimationFrame(function () {
+                    leaf.style.display = 'block';
+                });
+
+                leaf.addEventListener('animationend', function () {
+                    leaf.remove();
+                    try {
+                        sessionStorage.removeItem('leafButtonPosition');
+                    } catch (error) {
+                        // No hacer nada: la animación ya ha terminado.
+                    }
+                });
+            }
         } catch (error) {
-            sessionStorage.removeItem('leafButtonPosition');
+            try {
+                sessionStorage.removeItem('leafButtonPosition');
+            } catch (storageError) {
+                // No hacer nada: un fallo de almacenamiento no debe interrumpir la página.
+            }
         }
     }
 
@@ -116,20 +143,80 @@ document.addEventListener('DOMContentLoaded', function () {
         window.setInterval(changeBackground, 5000);
     }
 
-    // Menú para pantallas pequeñas.
+    // Menú para pantallas pequeñas: apertura, cierre y navegación accesible.
     const menuButton = document.getElementById('menuButton');
     const closeButton = document.getElementById('closeButton');
     const mobileNav = document.getElementById('mobileNav');
 
     if (menuButton && mobileNav) {
-        menuButton.addEventListener('click', function () {
-            mobileNav.classList.add('show');
-        });
-    }
-
-    if (closeButton && mobileNav) {
-        closeButton.addEventListener('click', function () {
+        function closeMobileMenu(returnFocus) {
             mobileNav.classList.remove('show');
+            mobileNav.setAttribute('aria-hidden', 'true');
+            menuButton.setAttribute('aria-expanded', 'false');
+
+            if (returnFocus !== false) {
+                menuButton.focus();
+            }
+        }
+
+        function openMobileMenu() {
+            mobileNav.classList.add('show');
+            mobileNav.setAttribute('aria-hidden', 'false');
+            menuButton.setAttribute('aria-expanded', 'true');
+
+            const firstFocusTarget = closeButton || mobileNav.querySelector('a[href]') || mobileNav;
+            firstFocusTarget.focus();
+        }
+
+        menuButton.addEventListener('click', openMobileMenu);
+
+        if (closeButton) {
+            closeButton.addEventListener('click', function () {
+                closeMobileMenu(true);
+            });
+        }
+
+        // Cerrar el panel al elegir una página, sin impedir el enlace.
+        mobileNav.querySelectorAll('a[href]').forEach(function (link) {
+            link.addEventListener('click', function () {
+                closeMobileMenu(false);
+            });
+        });
+
+        // Escape cierra el menú y Tab queda contenido dentro del panel.
+        document.addEventListener('keydown', function (event) {
+            if (!mobileNav.classList.contains('show')) return;
+
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeMobileMenu(true);
+                return;
+            }
+
+            if (event.key === 'Tab') {
+                const focusableElements = Array.from(
+                    mobileNav.querySelectorAll('a[href], button:not([disabled])')
+                );
+                if (focusableElements.length === 0) {
+                    event.preventDefault();
+                    mobileNav.focus();
+                    return;
+                }
+
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+
+                if (!mobileNav.contains(document.activeElement)) {
+                    event.preventDefault();
+                    firstElement.focus();
+                } else if (event.shiftKey && document.activeElement === firstElement) {
+                    event.preventDefault();
+                    lastElement.focus();
+                } else if (!event.shiftKey && document.activeElement === lastElement) {
+                    event.preventDefault();
+                    firstElement.focus();
+                }
+            }
         });
     }
 

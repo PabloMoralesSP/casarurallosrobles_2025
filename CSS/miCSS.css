@@ -1059,3 +1059,18 @@
         width: 100%;
     }
 }
+
+
+/* Indicadores visibles de foco para navegación con teclado */
+.navigation-wrapper nav a:focus-visible,
+.menu-button:focus-visible {
+    outline: 3px solid #1f6f43;
+    outline-offset: 4px;
+}
+
+.mobile-nav nav a:focus-visible,
+.mobile-nav .close-button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 5px;
+    border-radius: 4px;
+}

@@ -134,17 +134,33 @@
 		<div class="containerForm">
 			<section class="section">
 				<h3>Formulario de contacto</h3>
-					<form id="my-form" action="https://formspree.io/f/myznaznl" method="POST" enctype="multipart/form-data">
-					  <input type="text" id="name" name="name" placeholder="Nombre Completo" required>
-					  <input type="email" id="email" name="email" placeholder="Correo Electrónico" required>
-					  <input type="tel" id="phone" name="phone" placeholder="Teléfono" required>
-					  <input type="date" id="arrival" name="arrival" placeholder="Fecha de Entrada" required>
-					  <input type="date" id="departure" name="departure" placeholder="Fecha de Salida" required>
-					  <textarea id="message" name="message" placeholder="Indicar número de personas, mascotas, y cualquier duda sobre el alojamiento o entorno."></textarea>
-					  </br>
-					  <button id="my-form-button">Enviar</button>
-					  <p id="my-form-status"></p>
-					</form>
+					<form id="my-form" action="https://formspree.io/f/myznaznl" method="POST">
+							  <label for="name">Nombre completo</label>
+							  <input type="text" id="name" name="name" placeholder="Nombre completo" autocomplete="name" required>
+
+							  <label for="email">Correo electrónico</label>
+							  <input type="email" id="email" name="email" placeholder="Correo electrónico" autocomplete="email" required>
+
+							  <label for="phone">Teléfono</label>
+							  <input type="tel" id="phone" name="phone" placeholder="Teléfono" autocomplete="tel" required>
+
+							  <label for="arrival">Fecha de entrada</label>
+							  <input type="date" id="arrival" name="arrival" required>
+
+							  <label for="departure">Fecha de salida</label>
+							  <input type="date" id="departure" name="departure" required>
+
+							  <label for="message">Mensaje (opcional)</label>
+							  <textarea id="message" name="message" placeholder="Indica el número de personas, si viajas con mascotas y cualquier duda sobre el alojamiento o el entorno."></textarea>
+
+							  <div class="form-privacy">
+								<input type="checkbox" id="privacy-read" name="privacy_policy_read" value="Sí" required>
+								<label for="privacy-read">He leído la <a href="Politicas/politicaprivacidad.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>.</label>
+							  </div>
+
+							  <button id="my-form-button" type="submit">Enviar</button>
+							  <p id="my-form-status" role="status" aria-live="polite"></p>
+							</form>
 			</section>
 		</div> 
 		

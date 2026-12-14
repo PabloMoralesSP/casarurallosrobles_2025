@@ -1145,11 +1145,11 @@
 .home-page .navigation-wrapper nav ul li a:hover { color: var(--robles-green); background: rgba(216,203,183,.38); box-shadow: none; transform: none; }
 .home-page .menu-button { font-size: 16px; }
 .home-page #dynamicBgDiv.home-hero {
-    min-height: clamp(440px,66vh,660px); align-items: center; justify-content: center;
+    min-height: clamp(360px,52vh,520px); align-items: center; justify-content: center;
     background-size: cover; background-position: center; background-repeat: no-repeat;
-    padding: 50px 24px; box-sizing: border-box;
+    padding: 30px 24px; box-sizing: border-box;
 }
-.home-page .home-hero-content { flex: 0 1 920px; min-width: 0; padding: 40px 24px; margin: 0 auto; text-align: center; color: #fff; box-sizing: border-box; }
+.home-page .home-hero-content { flex: 0 1 920px; min-width: 0; padding: 24px 24px; margin: 0 auto; text-align: center; color: #fff; box-sizing: border-box; }
 .home-page .home-eyebrow { margin: 0 0 18px; color: #F0E7D8; font-size: 18px; font-weight: 700; letter-spacing: .22em; }
 .home-page .home-hero-content h1 {
     margin: 0 0 20px; color: #fff; font-family: Georgia,"Times New Roman",serif;
@@ -1243,8 +1243,8 @@
 }
 @media (max-width: 700px) {
     .home-page main { margin-top: 100px; padding: 0; }
-    .home-page #dynamicBgDiv.home-hero { min-height: 460px; padding: 34px 16px; }
-    .home-page .home-hero-content { padding: 28px 8px; }
+    .home-page #dynamicBgDiv.home-hero { min-height: 370px; padding: 24px 16px; }
+    .home-page .home-hero-content { padding: 20px 8px; }
     .home-page .home-eyebrow { font-size: 17px; letter-spacing: .14em; line-height: 1.7; }
     .home-page .home-hero-content h1 { font-size: clamp(38px,11vw,54px); }
     .home-page .home-hero-content h2 { font-size: 17px; }

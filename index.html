@@ -15,7 +15,7 @@
 	<script src="JS/jsonld-dinamico.js?v=1.0" defer></script>		
 	<script src="JS/miArchivo.js" defer></script>
 </head>
-<body>
+<body class="home-page">
     <header class="sticky-header">
         <div class="header-container"> 
 			<div class="logo">
@@ -53,15 +53,16 @@
     </header>
     <main>
 
-		<div class="containerDiv"  id="dynamicBgDiv">
-			<section class="section1">
-				<h1>Casa Rural Los Robles</h1>
-				<h2>Conoce la Arquitectura Negra desde uno de los pueblos con más encanto, 'Valverde de los Arroyos'. 
-				Si te gusta la naturaleza y la grastronomia de la sierra norte de Guadalajra, estás en el sitio adecuado.</h2>
-			</section>
+		<div class="containerDiv home-hero" id="dynamicBgDiv">
+			<section class="section1 home-hero-content">
+                <p class="home-eyebrow">SIERRA NORTE DE GUADALAJARA · ARQUITECTURA NEGRA</p>
+                <h1>Casa Rural Los Robles</h1>
+                <h2>Un lugar para desconectar, respirar naturaleza y descubrir uno de los rincones más especiales de Guadalajara.</h2>
+                <a class="home-hero-link" href="tarifas-disponibilidad.html">Descubre la casa <span aria-hidden="true">→</span></a>
+            </section>
 		</div>
 		<p></p>		
-		<div id="myDiv">
+		<div id="myDiv" class="home-availability">
 			<form id="availabilityForm">
 			  <input type="email" id="emailInput" placeholder="Tu Email">
 			  <input type="date" id="arrivalInput" placeholder="Llegada dd/mm/yyyy">
@@ -71,7 +72,7 @@
 		</div>
 
 	
-		<div class="containerDivnormal">		
+		<div class="containerDivnormal home-section home-intro home-feature">		
 
 			<section class="section1">	
 				<p></p>		
@@ -123,7 +124,7 @@
 		</div>
 
 
-		<div class="containerDivnormal">		
+		<div class="containerDivnormal home-section home-feature home-feature-reverse">		
 			<section class="section2-padding-left">
 			<br>
 			<h3>Un entorno natural único y singular</h3>
@@ -163,7 +164,7 @@
 			</section>
 		</div>
 		
-		<div class="containerDivnormal">		
+		<div class="containerDivnormal home-section home-offer">		
 			<section class="section2-padding-left">
 				<h3>Revisas nuestras ofertas y contactanos para cualqueir duda . . .</h3>
 				<p>Nuestras tarifas son las más económicas de la zona. ¡¡No te pierdas nuestras ofertas!!.</p>

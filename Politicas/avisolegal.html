@@ -19,7 +19,7 @@
 			</div>
 			<!-- ... Menu navegación pantallas Grandes ... -->
 			<div class="navigation-wrapper">
-			<nav>
+			<nav aria-label="Navegación principal">
 				<ul id="nav-menu">
 					<li><a href="../index.html">Inicio</a></li>
 					<li><a href="../lacasa.html">Casa Rural</a></li>
@@ -27,18 +27,18 @@
 					<li><a href="../entorno.html">Entorno y Actividades</a></li>
 					<li><a href="../contacto.html">Contacto</a></li>
 				</ul>
-			<button class="menu-button" id="menuButton"> ☰ MENÚ</button>
+			<button type="button" class="menu-button" id="menuButton" aria-controls="mobileNav" aria-expanded="false" aria-haspopup="dialog" aria-label="Abrir menú de navegación"> ☰ MENÚ</button>
 			</nav>
 			</div> 
 			<!-- ... Menu Navegación pantallas pequeñas... -->
-			<div class="mobile-nav" id="mobileNav">
-			<button class="close-button" id="closeButton">✕</button>
-			<nav>
+			<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Menú de navegación" tabindex="-1">
+			<button type="button" class="close-button" id="closeButton" aria-label="Cerrar menú de navegación">✕</button>
+			<nav aria-label="Navegación móvil">
 				<ul>
 					<li><a href="../index.html">Inicio</a></li>
 					<li><a href="../lacasa.html">Casa Rural</a></li>
 					<li><a href="../tarifas-disponibilidad.html">Tarifas y Disponibilidad</a></li>
-					<li><a href="../entorno.html">Entorno</a></li>
+					<li><a href="../entorno.html">Entorno y Actividades</a></li>
 					<li><a href="../contacto.html">Contacto</a></li>
 				</ul>
 			</nav>

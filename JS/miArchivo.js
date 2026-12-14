@@ -220,13 +220,47 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Envío del formulario mediante Formspree.
+    // Validación de fechas y envío del formulario mediante Formspree.
     const form = document.getElementById('my-form');
     if (form) {
+        const arrivalField = form.querySelector('[name="arrival"]');
+        const departureField = form.querySelector('[name="departure"]');
+        const submitButton = form.querySelector('[type="submit"]');
+        const status = document.getElementById('my-form-status');
+
+        function validateStayDates() {
+            if (!arrivalField || !departureField) return true;
+
+            departureField.setCustomValidity('');
+
+            if (arrivalField.value && departureField.value &&
+                departureField.value <= arrivalField.value) {
+                departureField.setCustomValidity('La fecha de salida debe ser posterior a la fecha de entrada.');
+            }
+
+            return departureField.checkValidity();
+        }
+
+        if (arrivalField && departureField) {
+            arrivalField.addEventListener('change', validateStayDates);
+            departureField.addEventListener('change', validateStayDates);
+        }
+
         form.addEventListener('submit', async function (event) {
+            if (!validateStayDates()) {
+                event.preventDefault();
+                departureField.reportValidity();
+                return;
+            }
+
             event.preventDefault();
-            const status = document.getElementById('my-form-status');
+
             const formData = new FormData(form);
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = 'Enviando…';
+            }
+            if (status) status.textContent = 'Enviando el formulario…';
 
             try {
                 const response = await fetch(form.action, {
@@ -236,20 +270,29 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
 
                 if (response.ok) {
-                    if (status) status.textContent = 'Gracias. Su formulario ha sido enviado!';
+                    if (status) status.textContent = 'Gracias. Tu formulario se ha enviado correctamente.';
                     form.reset();
                 } else {
-                    const responseData = await response.json();
-                    if (status) {
-                        status.textContent = responseData.errors
-                            ? responseData.errors.map(function (error) {
+                    let errorMessage = 'No se ha podido enviar el formulario. Inténtalo de nuevo.';
+                    try {
+                        const responseData = await response.json();
+                        if (responseData.errors) {
+                            errorMessage = responseData.errors.map(function (error) {
                                 return error.message;
-                            }).join(', ')
-                            : 'Oops! Ha habido un problema enviando su formulario';
+                            }).join(', ');
+                        }
+                    } catch (error) {
+                        // Mantener el mensaje general si la respuesta no contiene JSON válido.
                     }
+                    if (status) status.textContent = errorMessage;
                 }
             } catch (error) {
-                if (status) status.textContent = 'Oops! Ha habido un problema enviando su formulario';
+                if (status) status.textContent = 'No se ha podido enviar el formulario. Comprueba tu conexión e inténtalo de nuevo.';
+            } finally {
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Enviar';
+                }
             }
         });
     }

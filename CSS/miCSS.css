@@ -1074,3 +1074,55 @@
     outline-offset: 5px;
     border-radius: 4px;
 }
+
+
+/* Accesibilidad y presentación de los formularios de contacto */
+.section form > label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+}
+
+.section form .form-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 570px;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.section form .form-privacy input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+}
+
+.section form .form-privacy label {
+    font-weight: normal;
+}
+
+.section form .form-privacy a {
+    color: #18623D;
+    text-decoration: underline;
+}
+
+.section form input:focus-visible,
+.section form textarea:focus-visible,
+.section form button:focus-visible,
+.section form .form-privacy input:focus-visible {
+    outline: 3px solid #1f6f43;
+    outline-offset: 2px;
+}
+
+.section form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+#my-form-status {
+    max-width: 570px;
+    line-height: 1.5;
+}

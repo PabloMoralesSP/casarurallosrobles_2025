@@ -1140,7 +1140,7 @@
 .home-page main { margin-top: 100px; padding: 0; }
 .home-page .sticky-header, .home-page .header-container { background: rgba(250,248,243,.98); }
 .home-page .header-container { box-shadow: 0 2px 18px rgba(52,51,46,.07); }
-.home-page .navigation-wrapper nav ul li a, .home-page .menu-button { color: var(--robles-green); font-size: 15px; letter-spacing: .025em; }
+.home-page .navigation-wrapper nav ul li a, .home-page .menu-button { color: var(--robles-green); font-size: 17px; letter-spacing: .025em; }
 .home-page .navigation-wrapper nav ul li a { border-radius: 2px; padding: 10px 12px; }
 .home-page .navigation-wrapper nav ul li a:hover { color: var(--robles-green); background: rgba(216,203,183,.38); box-shadow: none; transform: none; }
 .home-page .menu-button { font-size: 16px; }
@@ -1150,7 +1150,7 @@
     padding: 50px 24px; box-sizing: border-box;
 }
 .home-page .home-hero-content { flex: 0 1 920px; min-width: 0; padding: 40px 24px; margin: 0 auto; text-align: center; color: #fff; box-sizing: border-box; }
-.home-page .home-eyebrow { margin: 0 0 18px; color: #F0E7D8; font-size: 12px; font-weight: 700; letter-spacing: .22em; }
+.home-page .home-eyebrow { margin: 0 0 18px; color: #F0E7D8; font-size: 18px; font-weight: 700; letter-spacing: .22em; }
 .home-page .home-hero-content h1 {
     margin: 0 0 20px; color: #fff; font-family: Georgia,"Times New Roman",serif;
     font-size: clamp(42px,6vw,76px); font-weight: 400; line-height: 1.08; text-align: center;
@@ -1245,7 +1245,7 @@
     .home-page main { margin-top: 100px; padding: 0; }
     .home-page #dynamicBgDiv.home-hero { min-height: 460px; padding: 34px 16px; }
     .home-page .home-hero-content { padding: 28px 8px; }
-    .home-page .home-eyebrow { font-size: 10px; letter-spacing: .14em; line-height: 1.7; }
+    .home-page .home-eyebrow { font-size: 17px; letter-spacing: .14em; line-height: 1.7; }
     .home-page .home-hero-content h1 { font-size: clamp(38px,11vw,54px); }
     .home-page .home-hero-content h2 { font-size: 17px; }
     .home-page .home-availability { width: calc(100% - 28px); margin: -24px auto 42px; }

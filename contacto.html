@@ -8,20 +8,20 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 	<link rel="stylesheet" href="CSS/miCSS.css">
 	<link rel="icon" href="https://casarurallosrobles.com/favicon.ico" type="image/x-icon">
-	<script src="JS/jsonld-dinamico.js?v=1.0"></script>	
-	<script src="JS/miArchivo.js"></script>
+	<script src="JS/jsonld-dinamico.js?v=1.0" defer></script>	
+	<script src="JS/miArchivo.js" defer></script>
 </head>
 <body>
     <header class="sticky-header">
         <div class="header-container"> 
 			<div class="logo">
 			  <a href="index.html">
-				<img src="ImagenesGaleria/Logo/Logo_Los_Robles.png" alt="Casa Rural Los Robles">
+				<img src="ImagenesGaleria/Logo/Logo_Los_Robles.png" alt="Casa Rural Los Robles" decoding="async">
 			  </a>
 			</div>
 			<!-- ... Menu navegación pantallas Grandes ... -->
 			<div class="navigation-wrapper">
-			<nav>
+			<nav aria-label="Navegación principal">
 				<ul id="nav-menu">
 					<li><a href="index.html">Inicio</a></li>
 					<li><a href="lacasa.html">Casa Rural</a></li>
@@ -29,13 +29,13 @@
 					<li><a href="entorno.html">Entorno y Actividades</a></li>
 					<li><a href="contacto.html">Contacto</a></li>
 				</ul>
-			<button class="menu-button" id="menuButton"> ☰ MENÚ</button>
+			<button type="button" class="menu-button" id="menuButton" aria-controls="mobileNav" aria-expanded="false" aria-haspopup="dialog" aria-label="Abrir menú de navegación"> ☰ MENÚ</button>
 			</nav>
 			</div> 
 			<!-- ... Menu Navegación pantallas pequeñas... -->
-			<div class="mobile-nav" id="mobileNav">
-			<button class="close-button" id="closeButton">✕</button>
-			<nav>
+			<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Menú de navegación" tabindex="-1">
+			<button type="button" class="close-button" id="closeButton" aria-label="Cerrar menú de navegación">✕</button>
+			<nav aria-label="Navegación móvil">
 				<ul>
 					<li><a href="index.html">Inicio</a></li>
 					<li><a href="lacasa.html">Casa Rural</a></li>
@@ -71,16 +71,32 @@
 				<div class="containerForm">
 					<section class="section">
 						<h3>Formulario de contacto</h3>
-						</br>
-							<form id="my-form" action="https://formspree.io/f/myznaznl" method="POST" enctype="multipart/form-data">
-							  <input type="text" id="name" name="name" placeholder="Nombre Completo" required>
-							  <input type="email" id="email" name="email" placeholder="Correo Electrónico" required>
-							  <input type="date" id="arrival" name="arrival" placeholder="Fecha de Entrada" required>
-							  <input type="date" id="departure" name="departure" placeholder="Fecha de Salida" required>
-							  <textarea id="message" name="message" placeholder="Indicar número de personas, mascotas, y cualquier duda sobre el alojamiento o entorno."></textarea>
-							  </br>
-							   <button id="my-form-button">Enviar</button>
-							  <p id="my-form-status"></p>
+						<form id="my-form" action="https://formspree.io/f/myznaznl" method="POST">
+							  <label for="name">Nombre completo</label>
+							  <input type="text" id="name" name="name" placeholder="Nombre completo" autocomplete="name" required>
+
+							  <label for="email">Correo electrónico</label>
+							  <input type="email" id="email" name="email" placeholder="Correo electrónico" autocomplete="email" required>
+
+							  <label for="phone">Teléfono</label>
+							  <input type="tel" id="phone" name="phone" placeholder="Teléfono" autocomplete="tel" required>
+
+							  <label for="arrival">Fecha de entrada</label>
+							  <input type="date" id="arrival" name="arrival" required>
+
+							  <label for="departure">Fecha de salida</label>
+							  <input type="date" id="departure" name="departure" required>
+
+							  <label for="message">Mensaje (opcional)</label>
+							  <textarea id="message" name="message" placeholder="Indica el número de personas, si viajas con mascotas y cualquier duda sobre el alojamiento o el entorno."></textarea>
+
+							  <div class="form-privacy">
+								<input type="checkbox" id="privacy-read" name="privacy_policy_read" value="Sí" required>
+								<label for="privacy-read">He leído la <a href="Politicas/politicaprivacidad.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>.</label>
+							  </div>
+
+							  <button id="my-form-button" type="submit">Enviar</button>
+							  <p id="my-form-status" role="status" aria-live="polite"></p>
 							</form>
 					</section>
 				</div>
@@ -90,13 +106,13 @@
 				<br><br><br>
 				<h3>Información de contacto</h3><br>
 				<ul class="sin-puntos">
-					<li class="alinear"><img class="icono" src="iconos/icono_persona_contacto.png" alt="Icono persona contacto"><strong>&nbsp;&nbsp;&nbsp;Propietario:</strong></li>
+					<li class="alinear"><img class="icono" src="iconos/icono_persona_contacto.png" alt="Icono persona contacto" loading="lazy" decoding="async"><strong>&nbsp;&nbsp;&nbsp;Propietario:</strong></li>
 					<li class="alinear">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sergio Robledo Monasterio</li><br>
-					<li class="alinear"><img class="icono" src="iconos/icono_telefono.png" alt="Icono telefono contacto"><strong>&nbsp;&nbsp;&nbsp;Teléfono:</strong></li>
+					<li class="alinear"><img class="icono" src="iconos/icono_telefono.png" alt="Icono telefono contacto" loading="lazy" decoding="async"><strong>&nbsp;&nbsp;&nbsp;Teléfono:</strong></li>
 					<li class="alinear"> <a href="tel:+34678985395">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+34 678 985 395</a> </li>
-					<li class="alinear"><img class="icono" src="iconos/icono_email.png" alt="Icono correo contacto"><strong>&nbsp;&nbsp;&nbsp;Email:</strong></li>
+					<li class="alinear"><img class="icono" src="iconos/icono_email.png" alt="Icono correo contacto" loading="lazy" decoding="async"><strong>&nbsp;&nbsp;&nbsp;Email:</strong></li>
 					<li class="alinear">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:ar.losrobles.valverde@gmail.com">ar.losrobles.valverde@gmail.com</a>      </li>
-					<li class="alinear"><img class="icono" src="iconos/icono_ubicacion.png" alt="Icono ubicacion"><strong>&nbsp;&nbsp;&nbsp;Dirección:</strong></li>
+					<li class="alinear"><img class="icono" src="iconos/icono_ubicacion.png" alt="Icono ubicacion" loading="lazy" decoding="async"><strong>&nbsp;&nbsp;&nbsp;Dirección:</strong></li>
 				    <li class="alinear">
 						<a href="https://www.google.com/maps/@41.134531,-3.2220742,3a,75y,294.57h,91.38t/data=!3m7!1e1!3m5!1szm0hJqUumdapsXEtUULBKw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1.3830092604616766%26panoid%3Dzm0hJqUumdapsXEtUULBKw%26yaw%3D294.5684245017767!7i16384!8i8192?entry=ttu&amp;g_ep=EgoyMDI1MDMxNy4wIKXMDSoASAFQAw%3D%3D" target="_blank">
 						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Casa Rural Los Robles.<br>
@@ -133,7 +149,7 @@
     <footer>
         <div >
 			<span>© Copyright 2025 </span><a href="index.html">Casa Rural Los Robles</a> <span>Todos los derechos reservados.</span>
-			<span><p><a href="./Politicas/avisolegal.html">Aviso Legal</a>&nbsp;|&nbsp;<a href="./Politicas/politicaprivacidad.html">Política de Privacidad</a> | <a href="./Politicas/politicacookies.html">Política de Cookies</a> |&nbsp;<a href="./Politicas/politicacancelacionreservas.html">Política Reservas de Cancelación&nbsp;|</a> </span></<br><span>by PMM</span>
+			<span><p><a href="./Politicas/avisolegal.html">Aviso Legal</a>&nbsp;|&nbsp;<a href="./Politicas/politicaprivacidad.html">Política de Privacidad</a> | <a href="./Politicas/politicacookies.html">Política de Cookies</a> |&nbsp;<a href="./Politicas/politicacancelacionreservas.html">Política Reservas de Cancelación&nbsp;|</a> </span><br><span>by PMM</span>
 			</p>	
 		</div>
     </footer>

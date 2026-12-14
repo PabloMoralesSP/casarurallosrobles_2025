@@ -62,19 +62,19 @@
 
         }
 		.section2-padding-right {
-			flex:1;
-            margin-bottom: 10px;
-			min-width: 550px; /* Asegura que las secciones no se vuelvan demasiado estrechas */
-			padding: 10px 20px; /* Añadir relleno */
+			flex: 1;
+			min-width: 550px;
+			margin-bottom: 10px;
+			padding: 10px 20px;
 			padding-right: 80px;
-        }
+		}
 		.section2-padding-left {
-			flex:1;
-            margin-bottom: 10px;
-			min-width: 550px; /* Asegura que las secciones no se vuelvan demasiado estrechas */
-			padding: 10px 20px; /* Añadir relleno */
+			flex: 1;
+			min-width: 550px;
+			margin-bottom: 10px;
+			padding: 10px 20px;
 			padding-left: 80px;
-        }
+		}
 		
 		.casita {
 		  width: 150px;
@@ -393,9 +393,10 @@
 		.header-container {
 		  top: 0;
 		  left: 0;
-		  width: 100%;  /* Span the entire width */
-		  height: 80px;  /* Adjust height as needed */
-		  background-color: #fff;  /* Set the background color */
+		  width: 100%;
+		  height: 100px;
+		  box-sizing: border-box;
+		  background-color: #fff;
 		  display: flex;
 		  justify-content: space-between;
 		  align-items: center;
@@ -963,8 +964,8 @@
 
 		.containercarousel {
 		  width: 513px;
+		  max-width: 100%;
 		  height: 400px;
-		  max-width: 1700px;
 		  margin: 5% auto;
 		  padding: 20px;
 		  background-color: #fff;
@@ -974,11 +975,8 @@
 		  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
 		}
 		.carousel img {
-			
-			height: 50%;
-			width: 50%; /* Ocupar el 70% de la anchura de la pantalla */
-
-
+			width: 100%;
+			height: auto;
 		}
 		.lista-doble {
 			display: flex;
@@ -1030,21 +1028,101 @@
 				padding-left: 35px; /* Añadir relleno */
 			} 
 		}
-		@media (max-width: 700px) { /* Ajusta el ancho según necesites */
-		.section2-padding-right {
-			padding: 10px 10px; /* Añadir relleno */
-			padding-left: 35px; /* Añadir relleno */
+		@media (max-width: 700px) {
+			.section2-padding-right,
+			.section2-padding-left {
+				flex: 0 0 100%;
+				min-width: 0;
+				width: 100%;
+				box-sizing: border-box;
+				padding: 10px;
+			}
 
-        }
-		
-		.section2-padding-left {
-			
-			padding: 10px 10px; /* Añadir relleno */
-			padding-left: 35px; /* Añadir relleno */
-        } 
-		.boton-centrado {
-			text-align: left; /* Centra el contenido horizontalmente */
-			margin-top: 20px; /* Añade un margen para separar el botón de la lista */
-			margin-left: 20px;
+			.containercarousel {
+				height: auto;
+			}
+
+			.boton-centrado {
+				text-align: left; /* Centra el contenido horizontalmente */
+				margin-top: 20px; /* Añade un margen para separar el botón de la lista */
+				margin-left: 20px;
+			}
 		}
-	}
+
+/* Adaptación de listas para móviles */
+@media (max-width: 600px) {
+    .lista-doble {
+        flex-direction: column;
+    }
+
+    .lista-doble ul {
+        width: 100%;
+    }
+}
+
+
+/* Indicadores visibles de foco para navegación con teclado */
+.navigation-wrapper nav a:focus-visible,
+.menu-button:focus-visible {
+    outline: 3px solid #1f6f43;
+    outline-offset: 4px;
+}
+
+.mobile-nav nav a:focus-visible,
+.mobile-nav .close-button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+
+/* Accesibilidad y presentación de los formularios de contacto */
+.section form > label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+}
+
+.section form .form-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 570px;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.section form .form-privacy input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+}
+
+.section form .form-privacy label {
+    font-weight: normal;
+}
+
+.section form .form-privacy a {
+    color: #18623D;
+    text-decoration: underline;
+}
+
+.section form input:focus-visible,
+.section form textarea:focus-visible,
+.section form button:focus-visible,
+.section form .form-privacy input:focus-visible {
+    outline: 3px solid #1f6f43;
+    outline-offset: 2px;
+}
+
+.section form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+#my-form-status {
+    max-width: 570px;
+    line-height: 1.5;
+}

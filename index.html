@@ -3,29 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Casa Rurla Los Robles</title>
+    <title>Casa Rural Los Robles</title>
 	<!-- ... otros elementos ... -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 	<link rel="stylesheet" href="CSS/miCSS.css">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
-    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" defer></script>
 	<link rel="icon" href="https://casarurallosrobles.com/favicon.ico" type="image/x-icon">
-	<script src="JS/jsonld-dinamico.js?v=1.0"></script>		
-	<script src="JS/miArchivo.js"></script>
+	<script src="JS/jsonld-dinamico.js?v=1.0" defer></script>		
+	<script src="JS/miArchivo.js" defer></script>
 </head>
 <body>
     <header class="sticky-header">
         <div class="header-container"> 
 			<div class="logo">
 			  <a href="index.html">
-				<img src="ImagenesGaleria/Logo/Logo_Los_Robles.png" alt="Casa Rural Los Robles">
+				<img src="ImagenesGaleria/Logo/Logo_Los_Robles.png" alt="Casa Rural Los Robles" decoding="async">
 			  </a>
 			</div>
 			<!-- ... Menu navegación pantallas Grandes ... -->
 			<div class="navigation-wrapper">
-			<nav>
+			<nav aria-label="Navegación principal">
 				<ul id="nav-menu">
 					<li><a href="index.html">Inicio</a></li>
 					<li><a href="lacasa.html">Casa Rural</a></li>
@@ -33,13 +33,13 @@
 					<li><a href="entorno.html">Entorno y Actividades</a></li>
 					<li><a href="contacto.html">Contacto</a></li>
 				</ul>
-			<button class="menu-button" id="menuButton"> ☰ MENÚ</button>
+			<button type="button" class="menu-button" id="menuButton" aria-controls="mobileNav" aria-expanded="false" aria-haspopup="dialog" aria-label="Abrir menú de navegación"> ☰ MENÚ</button>
 			</nav>
 			</div> 
 			<!-- ... Menu Navegación pantallas pequeñas... -->
-			<div class="mobile-nav" id="mobileNav">
-			<button class="close-button" id="closeButton">X</button>
-			<nav>
+			<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Menú de navegación" tabindex="-1">
+			<button type="button" class="close-button" id="closeButton" aria-label="Cerrar menú de navegación">X</button>
+			<nav aria-label="Navegación móvil">
 				<ul>
 					<li><a href="index.html">Inicio</a></li>
 					<li><a href="lacasa.html">Casa Rural</a></li>
@@ -56,7 +56,7 @@
 		<div class="containerDiv"  id="dynamicBgDiv">
 			<section class="section1">
 				<h1>Casa Rural Los Robles</h1>
-				<h2>Conoce la Arquitectura Negra desde uno de los pueblos con más encanto, 'Valverde de los Arroyos'.</br> 
+				<h2>Conoce la Arquitectura Negra desde uno de los pueblos con más encanto, 'Valverde de los Arroyos'. 
 				Si te gusta la naturaleza y la grastronomia de la sierra norte de Guadalajra, estás en el sitio adecuado.</h2>
 			</section>
 		</div>
@@ -84,16 +84,16 @@
 				<h3>Sobre La Casa Rural los Robles</h3>
 				<div class="containercarousel">
 					<div class="carousel">
-						<img src="ImagenesGaleria/Casa/casa_fachada.jpg" alt="Casa rural Los Robles">
-						<img src="ImagenesGaleria/Casa/chimenea.jpg" alt="Chimenea Salon">
-						<img src="ImagenesGaleria/Casa/cocina.jpg" alt="Cocina">
-						<img src="ImagenesGaleria/Casa/habitacion_2.jpg" alt="Habitación Secundaria">
-						<img src="ImagenesGaleria/Casa/habitacion_principal.jpg" alt="Habitación Principal">
-						<img src="ImagenesGaleria/Casa/salon_chimenea.jpg" alt="Salón con Chimenea">
+						<img src="ImagenesGaleria/Casa_Fachada.jpg" alt="Casa rural Los Robles" loading="lazy" decoding="async">
+						<img src="ImagenesGaleria/Casa/chimenea.jpg" alt="Chimenea Salon" loading="lazy" decoding="async">
+						<img src="ImagenesGaleria/Casa/cocina.jpg" alt="Cocina" loading="lazy" decoding="async">
+						<img src="ImagenesGaleria/Casa/habitacion_2.jpg" alt="Habitación Secundaria" loading="lazy" decoding="async">
+						<img src="ImagenesGaleria/Casa/habitacion_principal.jpg" alt="Habitación Principal" loading="lazy" decoding="async">
+						<img src="ImagenesGaleria/Casa/salon_chimenea.jpg" alt="Salón con Chimenea" loading="lazy" decoding="async">
 					</div>
 				</div>
 				<div class="boton-centrado">
-					<a href="lacasa.html"> <img src="ImagenesGaleria/HojaSuelta/HojaSuelta.png" alt="Hoja de Roble">Ver la Casita Rural</a>
+					<a href="lacasa.html"> <img src="ImagenesGaleria/HojaSuelta/HojaSuelta.png" alt="Hoja de Roble" loading="lazy" decoding="async">Ver la Casita Rural</a>
 				</div>
 			</section>
 			
@@ -149,16 +149,16 @@
 			
 				<div class="containercarousel">
 					<div class="carousel">
-						<img src="ImagenesGaleria/Entorno/OcejondesdeCerroMonte.jpg" alt="Ocejon desde Cerro del Monte">
-						<img src="ImagenesGaleria/Entorno/CerroMonte.jpg" alt="Cerro del Monte">
-						<img src="ImagenesGaleria/Entorno/chorreras.jpg" alt="Chorreras de Despeñalagua">
-						<img src="ImagenesGaleria/Entorno/SubidaOcejonNevada.jpg" alt="Subida Nevada al Ocejón">
-						<img src="ImagenesGaleria/Entorno/PicoOcejon.jpg" alt="Pico Ocejón">
-						<img src="ImagenesGaleria/Entorno/CuevadelReloje.jpg" alt="Cueva del Reloje">					
+						<img src="ImagenesGaleria/Entorno/OcejondesdeCerroMonte.webp" alt="Ocejon desde Cerro del Monte" loading="lazy" decoding="async">
+						<img src="ImagenesGaleria/Entorno/CerroMonte.jpg" alt="Cerro del Monte" loading="lazy" decoding="async">
+						<img src="ImagenesGaleria/Entorno/chorreras.jpg" alt="Chorreras de Despeñalagua" loading="lazy" decoding="async">
+						<img src="ImagenesGaleria/Bajada_Ocejon_Nevado.jpg" alt="Subida Nevada al Ocejón" loading="lazy" decoding="async">
+						<img src="ImagenesGaleria/PicoOcejon.jpg" alt="Pico Ocejón" loading="lazy" decoding="async">
+						<img src="ImagenesGaleria/Cueva_del_Reloje.jpg" alt="Cueva del Reloje" loading="lazy" decoding="async">					
 					</div>
 				</div>
 				<div class="boton-centrado">
-				<a href="entorno.html"> <img src="ImagenesGaleria/HojaSuelta/HojaSuelta.png" alt="Hoja de Roble">Entorno y Actividades </a>
+				<a href="entorno.html"> <img src="ImagenesGaleria/HojaSuelta/HojaSuelta.png" alt="Hoja de Roble" loading="lazy" decoding="async">Entorno y Actividades </a>
 				</div>
 			</section>
 		</div>
@@ -169,7 +169,7 @@
 				<p>Nuestras tarifas son las más económicas de la zona. ¡¡No te pierdas nuestras ofertas!!.</p>
 				
 				<div class="boton-izquierda">
-					<a href="tarifas-disponibilidad.html"> <img src="ImagenesGaleria/HojaSuelta/HojaSuelta.png" alt="Hoja de Roble">Tarifas y Ofertas </a>
+					<a href="tarifas-disponibilidad.html"> <img src="ImagenesGaleria/HojaSuelta/HojaSuelta.png" alt="Hoja de Roble" loading="lazy" decoding="async">Tarifas y Ofertas </a>
 				</div>
 
 			</section>
@@ -192,10 +192,9 @@
     <footer>
         <div >
 			<span>© Copyright 2025 </span><a href="index.html">Casa Rural Los Robles</a> <span>Todos los derechos reservados.</span>
-			<span><p><a href="./Politicas/avisolegal.html">Aviso Legal</a>&nbsp;|&nbsp;<a href="./Politicas/politicaprivacidad.html">Política de Privacidad</a> | <a href="./Politicas/politicacookies.html">Política de Cookies</a> |&nbsp;<a href="./Politicas/politicacancelacionreservas.html">Política Reservas de Cancelación&nbsp;|</a> </span></<br><span>by PMM</span>
+			<span><p><a href="./Politicas/avisolegal.html">Aviso Legal</a>&nbsp;|&nbsp;<a href="./Politicas/politicaprivacidad.html">Política de Privacidad</a> | <a href="./Politicas/politicacookies.html">Política de Cookies</a> |&nbsp;<a href="./Politicas/politicacancelacionreservas.html">Política Reservas de Cancelación&nbsp;|</a> </span><br><span>by PMM</span>
 			</p>	
 		</div>
     </footer>
-	<script src="JS/miArchivo.js"></script>
 </body>
 </html>

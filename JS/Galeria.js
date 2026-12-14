@@ -42,6 +42,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Cerrar la galería al pulsar Escape, siempre que esté abierta.
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && lightbox.style.display === 'block') {
+            hideLightbox();
+        }
+    });
+
     closeBtn.addEventListener('click', hideLightbox);
     nextBtn.addEventListener('click', showNextImage);
     prevBtn.addEventListener('click', showPrevImage);

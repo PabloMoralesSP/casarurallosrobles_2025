@@ -1145,9 +1145,16 @@
 .home-page .navigation-wrapper nav ul li a:hover { color: var(--robles-green); background: rgba(216,203,183,.38); box-shadow: none; transform: none; }
 .home-page .menu-button { font-size: 16px; }
 .home-page #dynamicBgDiv.home-hero {
-    min-height: clamp(360px,52vh,520px); align-items: center; justify-content: center;
-    background-size: cover; background-position: center; background-repeat: no-repeat;
-    padding: 30px 24px; box-sizing: border-box;
+    height: 440px;
+    min-height: 440px;
+    max-height: 440px;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 30px 24px;
+    box-sizing: border-box;
 }
 .home-page .home-hero-content { flex: 0 1 920px; min-width: 0; padding: 24px 24px; margin: 0 auto; text-align: center; color: #fff; box-sizing: border-box; }
 .home-page .home-eyebrow { margin: 0 0 18px; color: #F0E7D8; font-size: 18px; font-weight: 700; letter-spacing: .22em; }
@@ -1513,6 +1520,15 @@
     .legal-page .mobile-nav nav ul li a { padding: 14px 6px; font-size: 21px; }
     .interior-page .mobile-nav .close-button,
     .legal-page .mobile-nav .close-button { top: 28px; right: 28px; }
+}
+
+/* La portada mantiene en escritorio la misma altura fija que las cabeceras interiores */
+@media (min-width: 701px) {
+    .home-page.header-uniform-page #dynamicBgDiv.home-hero {
+        height: 440px;
+        min-height: 440px;
+        max-height: 440px;
+    }
 }
 
 /* Cabeceras fotográficas uniformes en todas las páginas principales */

@@ -2312,3 +2312,18 @@
 @media (max-width: 700px) {
     .site-content-divider { margin: 22px 0; }
 }
+
+/* Centrado de los separadores en la estructura de la página Casa Rural. */
+.casa-page .site-content-divider {
+    display: flex;
+    flex: 0 0 100%;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+}
+.casa-page .site-content-divider .site-footer-ornament {
+    margin-right: auto;
+    margin-left: auto;
+}

@@ -1891,3 +1891,80 @@
         overflow: hidden;
     }
 }
+
+
+/* ENTORNO Y ACTIVIDADES · adaptación rural contemporánea
+   Reutiliza los estilos comunes de .interior-page y conserva intacta la lightbox. */
+.entorno-page .entorno-activities {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+.entorno-page .entorno-activities > .section1 { grid-column: 1 / -1; }
+.entorno-page .entorno-activities > .section4 {
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+    border: 1px solid rgba(216,203,183,.8);
+    border-radius: 5px;
+    background: rgba(255,255,255,.62);
+    box-shadow: 0 8px 24px rgba(52,51,46,.06);
+    box-sizing: border-box;
+}
+.entorno-page .entorno-activities .alinear { color: var(--robles-green); }
+.entorno-page .entorno-activities .casita {
+    width: min(100%,240px);
+    height: 150px;
+    margin: 6px;
+    border-radius: 3px;
+    object-fit: cover;
+    box-shadow: 0 4px 14px rgba(52,51,46,.12);
+    transition: transform 220ms ease;
+}
+.entorno-page .entorno-activities .casita:hover { transform: scale(1.035); }
+.entorno-page .entorno-gallery {
+    width: min(calc(100% - 68px),1320px);
+    margin: 0 auto 34px;
+    padding: 22px;
+    border: 1px solid rgba(216,203,183,.8);
+    border-radius: 5px;
+    background: rgba(255,255,255,.62);
+    box-shadow: 0 8px 24px rgba(52,51,46,.06);
+    box-sizing: border-box;
+}
+.entorno-page .lightbox-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+    gap: 14px;
+}
+.entorno-page .lightbox-gallery > div {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 3px;
+}
+.entorno-page .lightbox-gallery > div > img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    transition: transform 220ms ease;
+}
+.entorno-page .lightbox-gallery > div > img:hover { transform: scale(1.035); }
+@media (max-width: 700px) {
+    .entorno-page .entorno-activities { grid-template-columns: 1fr; gap: 14px; }
+    .entorno-page .entorno-activities > .section1 { grid-column: auto; }
+    .entorno-page .entorno-activities > .section4 { padding: 16px; }
+    .entorno-page .entorno-gallery {
+        width: calc(100% - 28px);
+        margin-bottom: 22px;
+        padding: 12px;
+    }
+    .entorno-page .lightbox-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .entorno-page .lightbox-gallery > div > img { height: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .entorno-page .entorno-activities .casita,
+    .entorno-page .lightbox-gallery > div > img { transition: none; }
+}

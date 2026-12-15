@@ -1711,7 +1711,12 @@
     color: var(--robles-ink);
     box-shadow: 0 8px 24px rgba(52,51,46,.08);
 }
-.tarifas-page .offer.yellow { width: auto; }
+.tarifas-page .offer-section-normal { justify-content: center; }
+.tarifas-page .offer-section-normal .offer.yellow {
+    flex: 0 1 270px;
+    width: 270px;
+    max-width: 100%;
+}
 .tarifas-page .offer h2 {
     color: var(--robles-green);
     font: 400 22px/1.25 Georgia,"Times New Roman",serif;
@@ -1731,6 +1736,30 @@
     color: var(--robles-clay);
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+/* Tarifas: formulario alineado con el ancho útil de los bloques de contenido */
+.tarifas-page .containerForm {
+    display: flex;
+    align-items: flex-start;
+    width: min(calc(100% - 68px),1252px);
+    max-width: 1252px;
+    margin: 0 auto 34px;
+    padding: 26px;
+    border: 1px solid rgba(216,203,183,.8);
+    border-radius: 5px;
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 8px 24px rgba(52,51,46,.08);
+    color: var(--robles-green);
+    box-sizing: border-box;
+}
+.tarifas-page .containerForm .section {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 /* Contacto y formularios */
@@ -1867,6 +1896,8 @@
     .casa-page main > .containerDivnormal > .section4,
     .casa-page main > .containerDivnormal > .section { padding: 16px; }
     .tarifas-page .offer-section { padding: 10px 18px; }
+    .tarifas-page .offer-section-normal .offer.yellow { flex-basis: 250px; width: 250px; }
+    .tarifas-page .containerForm { width: calc(100% - 28px); max-width: none; margin-bottom: 24px; padding: 18px; }
     .tarifas-page .offer { flex-basis: 100%; }
     .contacto-page .containerDivnormal { grid-template-columns: 1fr; }
     .contacto-page .containerDivnormal > .section1:first-child,

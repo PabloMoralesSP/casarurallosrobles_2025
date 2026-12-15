@@ -2440,3 +2440,9 @@
     .tarifas-page #my-form > button,
     .tarifas-page #my-form > #my-form-status { grid-column: 1 / -1; }
 }
+
+/* Contacto: iconos de información adaptados a la paleta rural contemporánea. */
+.contacto-page .containerDivnormal > .section3 .icono {
+    filter: sepia(1) saturate(2.2) hue-rotate(335deg) brightness(.82);
+    mix-blend-mode: multiply;
+}

@@ -2441,3 +2441,13 @@
     .tarifas-page #my-form > #my-form-status { grid-column: 1 / -1; }
 }
 
+/* Acabado común: esquinas suavemente redondeadas en todos los botones. */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.home-page .home-feature .section2-padding-left a,
+.home-page .home-feature .section2-padding-right a,
+.home-page .home-offer .boton-izquierda a {
+    border-radius: 8px;
+}

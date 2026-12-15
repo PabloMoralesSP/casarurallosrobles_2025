@@ -1955,15 +1955,23 @@
 }
 .entorno-page .entorno-activities .alinear { color: var(--robles-green); }
 .entorno-page .entorno-activities .casita {
-    width: min(100%,240px);
+    position: relative;
+    z-index: 1;
+    width: min(100%,220px);
     height: 150px;
     margin: 6px;
     border-radius: 3px;
     object-fit: cover;
     box-shadow: 0 4px 14px rgba(52,51,46,.12);
-    transition: transform 220ms ease;
+    transform: scale(1);
+    transform-origin: center center;
+    transition: transform 280ms ease, box-shadow 280ms ease;
 }
-.entorno-page .entorno-activities .casita:hover { transform: scale(1.035); }
+.entorno-page .entorno-activities .casita:hover {
+    z-index: 20;
+    transform: scale(1.4);
+    box-shadow: 0 12px 30px rgba(52,51,46,.28);
+}
 .entorno-page .entorno-gallery {
     width: min(calc(100% - 68px),1320px);
     margin: 0 auto 34px;

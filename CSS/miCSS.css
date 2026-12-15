@@ -2291,3 +2291,24 @@
     .site-footer-links a,
     .site-footer-links a::after { transition: none; }
 }
+
+/* Separadores interiores: reutilizan exactamente la hoja y las líneas del pie. */
+.site-content-divider {
+    width: min(100%, 300px);
+    margin: 30px auto;
+    opacity: .68;
+    transform: scaleX(.9);
+}
+.site-content-divider .site-footer-leaf {
+    flex-basis: 30px;
+    width: 30px;
+    height: 20px;
+}
+.site-content-divider .site-footer-leaf img {
+    top: -1px;
+    left: -28px;
+    width: 90px;
+}
+@media (max-width: 700px) {
+    .site-content-divider { margin: 22px auto; }
+}

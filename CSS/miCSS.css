@@ -2116,12 +2116,14 @@
 }
 
 
-/* TARIFAS: los tres bloques informativos vuelven a texto abierto, sin tarjeta */
-.tarifas-page .tarifas-intro > .section1,
-.tarifas-page .tarifas-info > .section,
-.tarifas-page .tarifas-info > .section1 {
+/* TARIFAS: bloques informativos sin tarjeta y en secciones verticales independientes */
+.tarifas-page .containerDivnormal.tarifas-intro > .section1,
+.tarifas-page .containerDivnormal.tarifas-info > .section,
+.tarifas-page .containerDivnormal.tarifas-info > .section1 {
+    flex: 0 0 100%;
     width: 100%;
     max-width: 900px;
+    min-width: 0;
     margin: 0 auto;
     padding: 10px 20px;
     border: 0;
@@ -2131,17 +2133,16 @@
     text-align: center;
     box-sizing: border-box;
 }
-.tarifas-page .tarifas-info > .section {
-    align-self: center;
-}
+
 .tarifas-page .tarifas-intro,
 .tarifas-page .tarifas-info {
     justify-content: center;
 }
+
 @media (max-width: 700px) {
-    .tarifas-page .tarifas-intro > .section1,
-    .tarifas-page .tarifas-info > .section,
-    .tarifas-page .tarifas-info > .section1 {
+    .tarifas-page .containerDivnormal.tarifas-intro > .section1,
+    .tarifas-page .containerDivnormal.tarifas-info > .section,
+    .tarifas-page .containerDivnormal.tarifas-info > .section1 {
         padding: 8px 10px;
     }
 }

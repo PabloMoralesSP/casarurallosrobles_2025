@@ -2117,9 +2117,9 @@
 
 
 /* TARIFAS: los tres bloques informativos vuelven a texto abierto, sin tarjeta */
-.tarifas-page main > .containerDivnormal:first-of-type > .section1,
-.tarifas-page main > .containerDivnormal:last-of-type > .section,
-.tarifas-page main > .containerDivnormal:last-of-type > .section1 {
+.tarifas-page .tarifas-intro > .section1,
+.tarifas-page .tarifas-info > .section,
+.tarifas-page .tarifas-info > .section1 {
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
@@ -2131,17 +2131,17 @@
     text-align: center;
     box-sizing: border-box;
 }
-.tarifas-page main > .containerDivnormal:last-of-type > .section {
+.tarifas-page .tarifas-info > .section {
     align-self: center;
 }
-.tarifas-page main > .containerDivnormal:first-of-type,
-.tarifas-page main > .containerDivnormal:last-of-type {
+.tarifas-page .tarifas-intro,
+.tarifas-page .tarifas-info {
     justify-content: center;
 }
 @media (max-width: 700px) {
-    .tarifas-page main > .containerDivnormal:first-of-type > .section1,
-    .tarifas-page main > .containerDivnormal:last-of-type > .section,
-    .tarifas-page main > .containerDivnormal:last-of-type > .section1 {
+    .tarifas-page .tarifas-intro > .section1,
+    .tarifas-page .tarifas-info > .section,
+    .tarifas-page .tarifas-info > .section1 {
         padding: 8px 10px;
     }
 }

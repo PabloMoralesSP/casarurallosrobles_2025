@@ -1817,6 +1817,23 @@
     background: #FCFBF8;
     color: var(--robles-ink);
 }
+
+/* Unifica la tipografía de los campos y de sus textos de ayuda (placeholder). */
+.interior-page .section form input,
+.interior-page .section form textarea,
+.interior-page .section form input::placeholder,
+.interior-page .section form textarea::placeholder {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+}
+.interior-page .section form input::placeholder,
+.interior-page .section form textarea::placeholder {
+    color: #77736A;
+    opacity: 1;
+}
+
 .interior-page .section form input:focus-visible,
 .interior-page .section form textarea:focus-visible {
     outline: 2px solid var(--robles-green-soft);

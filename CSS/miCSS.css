@@ -2393,3 +2393,50 @@
     background: transparent !important;
     padding: 12px 18px;
 }
+
+
+/* Tarifas: distribución compacta de los campos del formulario, sin alterar el formulario de Contacto. */
+.tarifas-page #my-form {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 10px;
+}
+.tarifas-page #my-form .tarifas-form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 6px;
+}
+.tarifas-page #my-form .tarifas-form-name,
+.tarifas-page #my-form .tarifas-form-email,
+.tarifas-page #my-form .tarifas-form-phone { grid-column: span 2; }
+.tarifas-page #my-form .tarifas-form-arrival,
+.tarifas-page #my-form .tarifas-form-departure { grid-column: span 3; }
+.tarifas-page #my-form .tarifas-form-message,
+.tarifas-page #my-form .form-privacy,
+.tarifas-page #my-form > button,
+.tarifas-page #my-form > #my-form-status { grid-column: 1 / -1; }
+.tarifas-page #my-form .tarifas-form-field input,
+.tarifas-page #my-form .tarifas-form-field textarea {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.tarifas-page #my-form .tarifas-form-message textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+@media (max-width: 700px) {
+    .tarifas-page #my-form { grid-template-columns: minmax(0, 1fr); }
+    .tarifas-page #my-form .tarifas-form-name,
+    .tarifas-page #my-form .tarifas-form-email,
+    .tarifas-page #my-form .tarifas-form-phone,
+    .tarifas-page #my-form .tarifas-form-arrival,
+    .tarifas-page #my-form .tarifas-form-departure,
+    .tarifas-page #my-form .tarifas-form-message,
+    .tarifas-page #my-form .form-privacy,
+    .tarifas-page #my-form > button,
+    .tarifas-page #my-form > #my-form-status { grid-column: 1 / -1; }
+}

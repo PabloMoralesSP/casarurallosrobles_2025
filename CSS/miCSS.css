@@ -1689,6 +1689,29 @@
     box-shadow: 0 12px 30px rgba(52,51,46,.28);
 }
 
+/* Casa Rural: fotografías fijas en dos columnas, con adaptación a una columna en móvil. */
+.casa-page .casa-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    align-content: center;
+    gap: 12px;
+}
+.casa-page .casa-photo-grid .casita {
+    width: min(100%, 220px);
+    max-width: 100%;
+    margin: 0;
+}
+@media (max-width: 700px) {
+    .casa-page .casa-photo-grid {
+        grid-template-columns: 1fr;
+    }
+    .casa-page .casa-photo-grid .casita {
+        width: min(100%, 220px);
+    }
+}
+
 /* Tarifas: tarjetas de precio en una paleta común */
 .tarifas-page .offer-section {
     max-width: 1180px;

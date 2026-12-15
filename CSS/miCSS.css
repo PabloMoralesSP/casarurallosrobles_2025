@@ -2008,3 +2008,109 @@
     .entorno-page .entorno-activities .casita,
     .entorno-page .lightbox-gallery > div > img { transition: none; }
 }
+
+
+/* ACABADO UNIFICADO DE RECUADROS · rediseño rural contemporáneo
+   Aplicado únicamente a los bloques acordados, sin alterar su estructura. */
+.home-page .home-feature-reverse {
+    padding: 28px;
+    border: 1px solid rgba(216,203,183,.9);
+    border-radius: 8px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 10px 28px rgba(52,51,46,.12);
+    overflow: visible;
+}
+.home-page .home-feature .containercarousel {
+    border: 1px solid rgba(216,203,183,.95);
+    border-radius: 7px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(52,51,46,.14);
+    overflow: hidden;
+}
+.home-page .home-offer {
+    margin: 24px auto 34px;
+    width: min(calc(100% - 48px),1320px);
+    border: 1px solid rgba(240,231,216,.7);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(52,51,46,.18);
+    box-sizing: border-box;
+}
+@media (max-width: 700px) {
+    .home-page .home-feature-reverse { padding: 14px; }
+    .home-page .home-offer { width: calc(100% - 28px); margin: 18px auto 26px; }
+}
+
+/* Casa Rural: tarjetas de servicios, fotografías, normas e información */
+.casa-page main > .containerDivnormal > .section4,
+.casa-page main > .containerDivnormal > .section {
+    border: 1px solid rgba(190,174,151,.95);
+    border-radius: 8px;
+    box-shadow: 0 10px 26px rgba(52,51,46,.13);
+    background: rgba(255,255,255,.82);
+}
+
+/* Tarifas: precios, política, disponibilidad y formulario */
+.tarifas-page .offer {
+    border: 1px solid rgba(190,174,151,.95);
+    border-radius: 8px;
+    box-shadow: 0 10px 26px rgba(52,51,46,.13);
+}
+.tarifas-page .containerDivnormal > .section {
+    padding: 24px;
+    border: 1px solid rgba(190,174,151,.95);
+    border-radius: 8px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 10px 26px rgba(52,51,46,.13);
+    box-sizing: border-box;
+}
+.tarifas-page .containerDivnormal > .section1:last-of-type {
+    padding: 24px;
+    border: 1px solid rgba(190,174,151,.95);
+    border-radius: 8px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 10px 26px rgba(52,51,46,.13);
+    box-sizing: border-box;
+}
+.tarifas-page .containerForm {
+    border-color: rgba(190,174,151,.95);
+    border-radius: 8px;
+    box-shadow: 0 10px 26px rgba(52,51,46,.13);
+}
+
+/* Contacto: formulario, datos de contacto y ubicación */
+.contacto-page .containerForm,
+.contacto-page .containerDivnormal > .section3:last-of-type,
+.contacto-page .containerDivnormal > .section1:last-child {
+    border: 1px solid rgba(190,174,151,.95);
+    border-radius: 8px;
+    box-shadow: 0 10px 26px rgba(52,51,46,.13);
+}
+.contacto-page .containerDivnormal > .section3:last-of-type {
+    padding: 24px;
+    background: rgba(255,255,255,.82);
+    box-sizing: border-box;
+}
+
+/* Entorno: tarjetas de actividades y marcos de las dos galerías */
+.entorno-page .entorno-activities > .section4,
+.entorno-page .entorno-gallery {
+    border-color: rgba(190,174,151,.95);
+    border-radius: 8px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 10px 26px rgba(52,51,46,.13);
+}
+
+/* Todas las páginas legales: recuadro principal de lectura */
+.legal-page .avisoypoliticas {
+    border: 1px solid rgba(190,174,151,.95);
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(52,51,46,.12);
+    background: rgba(255,255,255,.86);
+}
+@media (max-width: 700px) {
+    .tarifas-page .containerDivnormal > .section,
+    .tarifas-page .containerDivnormal > .section1:last-of-type,
+    .contacto-page .containerDivnormal > .section3:last-of-type {
+        padding: 18px;
+    }
+}

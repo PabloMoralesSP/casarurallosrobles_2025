@@ -2292,23 +2292,23 @@
     .site-footer-links a::after { transition: none; }
 }
 
-/* Separadores interiores: reutilizan exactamente la hoja y las líneas del pie. */
+/* Separadores interiores: reutilizan exactamente el motivo del pie. */
 .site-content-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 100%;
+    width: 100%;
+    margin: 30px 0;
+    box-sizing: border-box;
+}
+.site-content-divider .site-footer-ornament {
     width: min(100%, 300px);
-    margin: 30px auto;
+    margin: 0;
     opacity: .68;
-    transform: scaleX(.9);
-}
-.site-content-divider .site-footer-leaf {
-    flex-basis: 30px;
-    width: 30px;
-    height: 20px;
-}
-.site-content-divider .site-footer-leaf img {
-    top: -1px;
-    left: -28px;
-    width: 90px;
+    transform: scale(.86);
+    transform-origin: center;
 }
 @media (max-width: 700px) {
-    .site-content-divider { margin: 22px auto; }
+    .site-content-divider { margin: 22px 0; }
 }

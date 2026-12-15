@@ -1243,7 +1243,17 @@
 }
 @media (max-width: 700px) {
     .home-page main { margin-top: 100px; padding: 0; }
-    .home-page #dynamicBgDiv.home-hero { min-height: 370px; padding: 24px 16px; }
+    .home-page.header-uniform-page #dynamicBgDiv.home-hero {
+        height: 370px;
+        min-height: 370px;
+        max-height: 370px;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
     .home-page .home-hero-content { padding: 20px 8px; }
     .home-page .home-eyebrow { font-size: 17px; letter-spacing: .14em; line-height: 1.7; }
     .home-page .home-hero-content h1 { font-size: clamp(38px,11vw,54px); }

@@ -2114,3 +2114,34 @@
         padding: 18px;
     }
 }
+
+
+/* TARIFAS: los tres bloques informativos vuelven a texto abierto, sin tarjeta */
+.tarifas-page main > .containerDivnormal:first-of-type > .section1,
+.tarifas-page main > .containerDivnormal:last-of-type > .section,
+.tarifas-page main > .containerDivnormal:last-of-type > .section1 {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+    box-sizing: border-box;
+}
+.tarifas-page main > .containerDivnormal:last-of-type > .section {
+    align-self: center;
+}
+.tarifas-page main > .containerDivnormal:first-of-type,
+.tarifas-page main > .containerDivnormal:last-of-type {
+    justify-content: center;
+}
+@media (max-width: 700px) {
+    .tarifas-page main > .containerDivnormal:first-of-type > .section1,
+    .tarifas-page main > .containerDivnormal:last-of-type > .section,
+    .tarifas-page main > .containerDivnormal:last-of-type > .section1 {
+        padding: 8px 10px;
+    }
+}

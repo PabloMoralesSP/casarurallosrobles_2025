@@ -2024,6 +2024,30 @@
     transition: transform 220ms ease;
 }
 .entorno-page .lightbox-gallery > div > img:hover { transform: scale(1.035); }
+/* Entorno: fotografías fijas de actividades en dos columnas.
+   Las galerías/lightbox quedan fuera de este selector y no se modifican. */
+.entorno-page .entorno-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    align-content: center;
+    gap: 12px;
+}
+.entorno-page .entorno-photo-grid .casita {
+    width: min(100%, 220px);
+    max-width: 100%;
+    margin: 0;
+}
+@media (max-width: 700px) {
+    .entorno-page .entorno-photo-grid {
+        grid-template-columns: 1fr;
+    }
+    .entorno-page .entorno-photo-grid .casita {
+        width: min(100%, 220px);
+    }
+}
+
 @media (max-width: 700px) {
     .entorno-page .entorno-activities { grid-template-columns: 1fr; gap: 14px; margin-top: -12px; }
     .entorno-page .entorno-activities > .section1 { grid-column: auto; }

@@ -11,7 +11,7 @@
 	<script src="JS/jsonld-dinamico.js?v=1.0" defer></script>	
 	<script src="JS/miArchivo.js" defer></script>
 </head>
-<body>
+<body class="interior-page tarifas-page header-uniform-page">
     <header class="sticky-header">
         <div class="header-container"> 
 			<div class="logo">
@@ -50,20 +50,28 @@
     <main>
 		<div class="containerDiv"  id="dynamicBgDiv">
 			<section class="section1">
+                <p class="interior-eyebrow">SIERRA NORTE DE GUADALAJARA · ARQUITECTURA NEGRA</p>
 				<h1>Tarifas</h1>
 				<h2>Nuestras tarifas son las más economicas. Aquí podrá encontrar todas nuestras ofertas.</h2>
 			</section>
 		</div>
 		
-		<div class="containerDivnormal">	
+		<div class="containerDivnormal tarifas-intro">	
 			<section class="section1">
 				<h2>Tarifas</h2>
 				<p>A continuación puedes ver nuestras tarifas y ofertas, además de ser las más economicas, se mantienen igual durante todo el año.</p>
 				<p><strong>Nota:</strong> los siguiente precios tanto en tarifa normal, como ofertas, son para un total de 4 personas.</p>
 			</section>
 		</div>
-		
-		<div class="offer-section">
+		<div class="site-content-divider" aria-hidden="true">
+			<div class="site-footer-ornament">
+				<span class="site-footer-ornament-line"></span>
+				<span class="site-footer-leaf"><img src="ImagenesGaleria/Logo/Logo_Los_Robles.png" alt=""></span>
+				<span class="site-footer-ornament-line"></span>
+			</div>
+		</div>
+
+		<div class="offer-section offer-section-normal">
 			<div class="offer yellow">
 				<h2>TARIFA NORMAL</h2>
 				<div class="details">
@@ -110,7 +118,7 @@
 
 			
 			
-           <div class="containerDivnormal">
+           <div class="containerDivnormal tarifas-info">
 			<section class="section"><br>
 				<h2>Política de cancelación</h2>
 				<p>Las cancelaciones de reservas se regirán por lo establecido en el artículo 29 del Decreto 88/2018, de 29 de noviembre, de ordenación de los alojamientos de turismo rural en Castilla-La Mancha.</p>
@@ -123,29 +131,47 @@
 				<p> Puede consultar la disponibilidad del alojamiento desde el siguiente formulario o desde el menú 'Contacto'.</p>
 			</section>
 		</div>
-
+		<div class="site-content-divider" aria-hidden="true">
+			<div class="site-footer-ornament">
+				<span class="site-footer-ornament-line"></span>
+				<span class="site-footer-leaf"><img src="ImagenesGaleria/Logo/Logo_Los_Robles.png" alt=""></span>
+				<span class="site-footer-ornament-line"></span>
+			</div>
+		</div>
 
 		<div class="containerForm">
 			<section class="section">
 				<h3>Formulario de contacto</h3>
 					<form id="my-form" action="https://formspree.io/f/myznaznl" method="POST">
-							  <label for="name">Nombre completo</label>
-							  <input type="text" id="name" name="name" placeholder="Nombre completo" autocomplete="name" required>
+							  <div class="tarifas-form-field tarifas-form-name">
+								<label for="name">Nombre completo</label>
+								<input type="text" id="name" name="name" placeholder="Nombre completo" autocomplete="name" required>
+							  </div>
 
-							  <label for="email">Correo electrónico</label>
-							  <input type="email" id="email" name="email" placeholder="Correo electrónico" autocomplete="email" required>
+							  <div class="tarifas-form-field tarifas-form-email">
+								<label for="email">Correo electrónico</label>
+								<input type="email" id="email" name="email" placeholder="Correo electrónico" autocomplete="email" required>
+							  </div>
 
-							  <label for="phone">Teléfono</label>
-							  <input type="tel" id="phone" name="phone" placeholder="Teléfono" autocomplete="tel" required>
+							  <div class="tarifas-form-field tarifas-form-phone">
+								<label for="phone">Teléfono</label>
+								<input type="tel" id="phone" name="phone" placeholder="Teléfono" autocomplete="tel" required>
+							  </div>
 
-							  <label for="arrival">Fecha de entrada</label>
-							  <input type="date" id="arrival" name="arrival" required>
+							  <div class="tarifas-form-field tarifas-form-arrival">
+								<label for="arrival">Fecha de entrada</label>
+								<input type="date" id="arrival" name="arrival" required>
+							  </div>
 
-							  <label for="departure">Fecha de salida</label>
-							  <input type="date" id="departure" name="departure" required>
+							  <div class="tarifas-form-field tarifas-form-departure">
+								<label for="departure">Fecha de salida</label>
+								<input type="date" id="departure" name="departure" required>
+							  </div>
 
-							  <label for="message">Mensaje (opcional)</label>
-							  <textarea id="message" name="message" placeholder="Indica el número de personas, si viajas con mascotas y cualquier duda sobre el alojamiento o el entorno."></textarea>
+							  <div class="tarifas-form-field tarifas-form-message">
+								<label for="message">Mensaje (opcional)</label>
+								<textarea id="message" name="message" placeholder="Indica el número de personas, si viajas con mascotas y cualquier duda sobre el alojamiento o el entorno."></textarea>
+							  </div>
 
 							  <div class="form-privacy">
 								<input type="checkbox" id="privacy-read" name="privacy_policy_read" value="Sí" required>
@@ -176,12 +202,29 @@
 		<i class="fas fa-angle-up"></i>
 	  </button>
 	  
-    <footer>
-        <div >
-			<span>© Copyright 2025 </span><a href="index.html">Casa Rural Los Robles</a> <span>Todos los derechos reservados.</span>
-			<span><p><a href="./Politicas/avisolegal.html">Aviso Legal</a>&nbsp;|&nbsp;<a href="./Politicas/politicaprivacidad.html">Política de Privacidad</a> | <a href="./Politicas/politicacookies.html">Política de Cookies</a> |&nbsp;<a href="./Politicas/politicacancelacionreservas.html">Política Reservas de Cancelación&nbsp;|</a> </span><br><span>by PMM</span>
-			</p>	
-		</div>
-    </footer>
+    <footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-brand">
+            <div class="site-footer-brand-name">Casa Rural Los Robles</div>
+            <div class="site-footer-location">SIERRA NORTE DE GUADALAJARA</div>
+            <p class="site-footer-description">Un lugar para descansar y disfrutar de la naturaleza.</p>
+        </div>
+        <div class="site-footer-ornament" aria-hidden="true">
+            <span class="site-footer-ornament-line"></span>
+            <span class="site-footer-leaf"><img src="./ImagenesGaleria/Logo/Logo_Los_Robles.png" alt=""></span>
+            <span class="site-footer-ornament-line"></span>
+        </div>
+        <nav class="site-footer-links" aria-label="Información y políticas">
+            <a href="./Politicas/avisolegal.html">Aviso Legal</a>
+            <a href="./Politicas/politicaprivacidad.html">Política de Privacidad</a>
+            <a href="./Politicas/politicacookies.html">Política de Cookies</a>
+            <a href="./Politicas/politicacancelacionreservas.html">Política de Cancelación de Reservas</a>
+        </nav>
+        <div class="site-footer-bottom">
+            <span>Casa Rural Los Robles</span>
+            <span>by PMM</span>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

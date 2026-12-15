@@ -1541,6 +1541,18 @@
     text-shadow: 0 1px 12px rgba(0,0,0,.4);
 }
 
+/* Identificador de ubicación en las cabeceras fotográficas */
+.interior-page #dynamicBgDiv .interior-eyebrow {
+    margin: 0 0 14px;
+    color: #F0E7D8;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .16em;
+    text-align: center;
+    text-shadow: 0 1px 12px rgba(0,0,0,.4);
+}
+
 /* Fondos, títulos y bloques de contenido */
 .interior-page .containerDivnormal {
     max-width: 1320px;
@@ -1785,7 +1797,7 @@
     .legal-page #dynamicBgDiv { min-height: 300px; padding: 24px 14px; }
     .interior-page #dynamicBgDiv .section1,
     .legal-page #dynamicBgDiv .section1 { padding: 18px 8px; }
-    .interior-page .containerDivnormal { padding: 28px 14px; gap: 14px; }
+    .interior-page #dynamicBgDiv .interior-eyebrow { margin-bottom: 10px; font-size: 17px; line-height: 1.3; letter-spacing: .12em; }\n    .interior-page .containerDivnormal { padding: 28px 14px; gap: 14px; }
     .casa-page main > .containerDivnormal { grid-template-columns: 1fr; }
     .casa-page main > .containerDivnormal > .section1,
     .casa-page main > .containerDivnormal > .section2 { grid-column: auto; }

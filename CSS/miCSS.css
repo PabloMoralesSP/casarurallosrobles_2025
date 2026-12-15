@@ -1647,8 +1647,9 @@
 .casa-page main > .containerDivnormal {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
-    align-items: center;
+    align-items: stretch;
     gap: 22px;
+    overflow: visible;
 }
 .casa-page main > .containerDivnormal > .section1 { grid-column: 1 / -1; }
 .casa-page main > .containerDivnormal > .section2 {
@@ -1670,15 +1671,23 @@
 .casa-page main > .containerDivnormal > .section4 h3,
 .casa-page main > .containerDivnormal > .section h3 { margin-top: 0; }
 .casa-page .casita {
+    position: relative;
+    z-index: 1;
     width: min(100%,220px);
     height: 150px;
     margin: 6px;
     border-radius: 3px;
     object-fit: cover;
     box-shadow: 0 4px 14px rgba(52,51,46,.12);
-    transition: transform 220ms ease;
+    transform: scale(1);
+    transform-origin: center center;
+    transition: transform 280ms ease, box-shadow 280ms ease;
 }
-.casa-page .casita:hover { transform: scale(1.035); }
+.casa-page .casita:hover {
+    z-index: 20;
+    transform: scale(1.4);
+    box-shadow: 0 12px 30px rgba(52,51,46,.28);
+}
 
 /* Tarifas: tarjetas de precio en una paleta común */
 .tarifas-page .offer-section {

@@ -2116,16 +2116,16 @@
 }
 
 
-/* TARIFAS: bloques informativos sin tarjeta y en secciones verticales independientes */
+/* TARIFAS: bloques informativos sin tarjeta, alineados con el contenido de las páginas interiores */
 .tarifas-page .containerDivnormal.tarifas-intro > .section1,
 .tarifas-page .containerDivnormal.tarifas-info > .section,
 .tarifas-page .containerDivnormal.tarifas-info > .section1 {
     flex: 0 0 100%;
     width: 100%;
-    max-width: 900px;
+    max-width: none;
     min-width: 0;
-    margin: 0 auto;
-    padding: 10px 20px;
+    margin: 0;
+    padding: 12px 18px;
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -2136,13 +2136,5 @@
 
 .tarifas-page .tarifas-intro,
 .tarifas-page .tarifas-info {
-    justify-content: center;
-}
-
-@media (max-width: 700px) {
-    .tarifas-page .containerDivnormal.tarifas-intro > .section1,
-    .tarifas-page .containerDivnormal.tarifas-info > .section,
-    .tarifas-page .containerDivnormal.tarifas-info > .section1 {
-        padding: 8px 10px;
-    }
+    justify-content: flex-start;
 }

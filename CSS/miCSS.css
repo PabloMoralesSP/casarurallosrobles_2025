@@ -1940,6 +1940,7 @@
     grid-template-columns: repeat(2,minmax(0,1fr));
     align-items: stretch;
     gap: 20px;
+    margin-top: -22px;
 }
 .entorno-page .entorno-activities > .section1 { grid-column: 1 / -1; }
 .entorno-page .entorno-activities > .section4 {
@@ -1993,7 +1994,7 @@
 }
 .entorno-page .lightbox-gallery > div > img:hover { transform: scale(1.035); }
 @media (max-width: 700px) {
-    .entorno-page .entorno-activities { grid-template-columns: 1fr; gap: 14px; }
+    .entorno-page .entorno-activities { grid-template-columns: 1fr; gap: 14px; margin-top: -12px; }
     .entorno-page .entorno-activities > .section1 { grid-column: auto; }
     .entorno-page .entorno-activities > .section4 { padding: 16px; }
     .entorno-page .entorno-gallery {

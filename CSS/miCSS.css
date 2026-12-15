@@ -2316,7 +2316,8 @@
 /* Centrado de los separadores en la estructura de la página Casa Rural. */
 .casa-page .site-content-divider {
     display: flex;
-    flex: 0 0 100%;
+    grid-column: 1 / -1;
+    justify-self: stretch;
     justify-content: center;
     align-items: center;
     width: 100%;
@@ -2326,4 +2327,14 @@
 .casa-page .site-content-divider .site-footer-ornament {
     margin-right: auto;
     margin-left: auto;
+}
+
+
+/* Contacto: el bloque introductorio "Formas de contacto" permanece sin tarjeta. */
+.contacto-page .contact-intro > .section1 {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 12px 18px;
 }
